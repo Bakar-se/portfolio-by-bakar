@@ -5,6 +5,8 @@ stack:
   - Next.js
   - Shadcn
   - TailwindCSS
+  - PostgreSQL
+  - Prisma
 date: 2026-12-13
 image: cover.png
 featured: true
