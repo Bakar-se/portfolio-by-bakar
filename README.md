@@ -45,6 +45,8 @@ Copy `.env.example` to `.env.local` and fill in what you need:
 
 ## Writing and publishing
 
+The full step-by-step guide is [content/How to add posts and projects.md](content/How%20to%20add%20posts%20and%20projects.md). It's inside the Obsidian vault, so it's always to hand while writing.
+
 Posts live in `content/posts/` and Projects in `content/projects/`. See `GLOSSARY.md` for what each term means.
 
 Each one is a folder with an `index.md` and its images beside it:
@@ -90,7 +92,7 @@ To say a Post is about a Project, add `project: <project-folder-name>` to the Po
 ### Publish
 
 1. Set `draft: false`.
-2. In Obsidian, run **Obsidian Git: Commit all changes**, then **Obsidian Git: Push**.
+2. In Obsidian, run **Obsidian Git: Commit-and-sync**. It only commits files inside `content/`; commit anything else (code, this README) from a terminal.
 3. Vercel deploys `main` automatically. If the content has an error (missing frontmatter, a stray `{` or `<` in the text), the deploy fails and the build log names the file.
 
 ### After publishing a Post
