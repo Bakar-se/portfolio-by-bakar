@@ -11,7 +11,7 @@ interface BannerProps {
 
 const Banner: React.FC<BannerProps> = ({
   title = "Hire Bakar",
-  description = "Bakar is the best Software Engineer in Pakistan.",
+  description = "Full-Stack Engineer with almost 5 years building SaaS, POS and AI products.",
   imageUrl = "/pic.jpg",
   linkUrl = "/about",
 }) => {
