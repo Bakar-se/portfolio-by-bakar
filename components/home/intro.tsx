@@ -36,7 +36,6 @@ const Intro = ({ className }: Props) => {
           }}
           inView
         >
-
           <div className="mx-auto mt-6 max-w-2xl px-6 text-center md:px-2 lg:px-2">
             <h2 className="text-accent-foreground mb-4 text-2xl font-bold sm:text-3xl">
               Oh Hello There!
@@ -48,32 +47,35 @@ const Intro = ({ className }: Props) => {
                   Muhammad Abu Bakar
                 </span>{" "}
                 (preferred name:{" "}
-                <span className="text-accent-foreground font-medium">Bakar</span>
+                <span className="text-accent-foreground font-medium">
+                  Bakar
+                </span>
                 ). I&apos;m a{" "}
                 <span className="text-accent-foreground font-medium">
-                  Software Engineer
+                  Full-Stack Engineer
                 </span>{" "}
                 with{" "}
                 <span className="text-accent-foreground font-medium">
-                  3+ years
+                  5+ years
                 </span>{" "}
-                of experience in{" "}
+                of experience building production SaaS, POS and AI products
+                across{" "}
                 <span className="text-accent-foreground font-medium">
-                  React, Next.js, TailwindCSS, JavaScript, and TypeScript
+                  React/Next.js, Node.js/NestJS, AWS and LLM workflows
                 </span>
                 . I live in{" "}
                 <span className="text-accent-foreground font-medium">
-                  Gujrat, Pakistan.
-                  </span>
+                  Lahore, Pakistan.
+                </span>
               </p>
               <p className="text-foreground text-md text-center sm:text-left sm:text-lg">
                 Originally from{" "}
                 <span className="text-accent-foreground font-medium">
-                  Pakistan
+                  Gujrat, Pakistan
                 </span>
                 , I studied Software Engineering at the{" "}
                 <Link
-                  href="https://www.hs-mittweida.de/en/"
+                  href="https://uog.edu.pk/"
                   className="text-accent-foreground hover:text-accent-foreground/80 font-medium underline underline-offset-4"
                   target="_blank"
                 >
@@ -84,12 +86,10 @@ const Intro = ({ className }: Props) => {
                   English
                 </span>
                 ,{" "}
-                <span className="text-accent-foreground font-medium">
-                Urdu
-                </span>
+                <span className="text-accent-foreground font-medium">Urdu</span>
                 , and{" "}
                 <span className="text-accent-foreground font-medium">
-                Punjabi
+                  Punjabi
                 </span>
                 .
               </p>
@@ -101,11 +101,30 @@ const Intro = ({ className }: Props) => {
                 .
               </p>
               <p className="text-foreground text-md text-center sm:text-left sm:text-lg">
-                Currently, I&apos;m building{" "} a Saas application
-                to help{" "}
-                <span className="text-md">
-                  Gym owners track their members, generate reports, and manage their business. 
-                </span>{" "}(Coming Soon)
+                Currently, I&apos;m the{" "}
+                <span className="text-accent-foreground font-medium">
+                  Lead Software Engineer
+                </span>{" "}
+                at ExpertTutor, where I own a production tutoring SaaS end to
+                end.
+              </p>
+              <p className="text-foreground text-md text-center sm:text-left sm:text-lg">
+                I&apos;m also building{" "}
+                <Link
+                  href="https://kettlio.com"
+                  className="text-accent-foreground hover:text-accent-foreground/80 font-medium underline underline-offset-4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Kettlio
+                </Link>
+                , a SaaS app that helps gym owners run their gym management
+                smoothly, and a reusable{" "}
+                <span className="text-accent-foreground font-medium">
+                  E-commerce &amp; POS engine
+                </span>{" "}
+                where each merchant gets their own backend, database, admin and
+                storefront.
               </p>
               <p className="text-foreground text-md mb-10 text-center sm:text-left sm:text-lg">
                 Please find below my selected{" "}

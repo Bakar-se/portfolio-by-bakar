@@ -9,14 +9,14 @@ const HEAD: HeadType[] = [
     page: "Home",
     title: "Muhammad Abu Bakar · Software Engineer",
     description:
-      "I'm Muhammad Abu Bakar, a software engineer. I write about what I'm learning and share the projects I've built.",
+      "I'm Muhammad Abu Bakar, a full-stack engineer building production SaaS, POS and AI products with React/Next.js, Node.js/NestJS, AWS and LLM workflows.",
     slug: "/",
   },
   {
     page: "About",
     title: "About",
     description:
-      "Who I am, what I've worked on, and the tools I like to build with.",
+      "Who I am, where I've worked over almost 5 years as a software engineer, and the tools I build with.",
     slug: "/about",
   },
   {

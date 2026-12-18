@@ -6,6 +6,7 @@ import { MotionEffect } from "@/components/ui/animations/motion-effect";
 import { Button } from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import MainTitle from "@/components/ui/main-title";
+import { EXPERIENCE, SKILLS } from "@/config/resume";
 import { getPageHead, pageMetadata } from "@/lib/metadata";
 import {
   ArrowUpRightIcon,
@@ -121,7 +122,8 @@ export default async function AboutPage() {
                           <strong className="font-semibold">
                             Software Engineering degree
                           </strong>{" "}
-                          from the University of Gujrat in Pakistan.
+                          (BS, 2018 – 2022) from the University of Gujrat in
+                          Pakistan.
                         </span>
                       </li>
                       <li className="flex gap-x-3">
@@ -130,12 +132,69 @@ export default async function AboutPage() {
                           className="text-primary mt-1 size-5 flex-none"
                         />
                         <span>
-                          He loves working with{" "}
-                          <strong className="font-semibold">Full Stack Applications</strong>,{" "}
+                          He has{" "}
                           <strong className="font-semibold">
-                            AI
+                            almost 5 years
+                          </strong>{" "}
+                          of experience building production{" "}
+                          <strong className="font-semibold">SaaS</strong>,{" "}
+                          <strong className="font-semibold">POS</strong> and{" "}
+                          <strong className="font-semibold">AI</strong>{" "}
+                          products.
+                        </span>
+                      </li>
+                      <li className="flex gap-x-3">
+                        <CheckIcon
+                          aria-hidden="true"
+                          className="text-primary mt-1 size-5 flex-none"
+                        />
+                        <span>
+                          He works across{" "}
+                          <strong className="font-semibold">
+                            React/Next.js
                           </strong>
-                          , <strong className="font-semibold">Blockchain</strong>.
+                          ,{" "}
+                          <strong className="font-semibold">
+                            Node.js/NestJS
+                          </strong>
+                          , <strong className="font-semibold">AWS</strong> and{" "}
+                          <strong className="font-semibold">
+                            LLM workflows
+                          </strong>
+                          .
+                        </span>
+                      </li>
+                      <li className="flex gap-x-3">
+                        <CheckIcon
+                          aria-hidden="true"
+                          className="text-primary mt-1 size-5 flex-none"
+                        />
+                        <span>
+                          He is the{" "}
+                          <strong className="font-semibold">
+                            Lead Software Engineer
+                          </strong>{" "}
+                          at ExpertTutor, owning a production tutoring SaaS end
+                          to end.
+                        </span>
+                      </li>
+                      <li className="flex gap-x-3">
+                        <CheckIcon
+                          aria-hidden="true"
+                          className="text-primary mt-1 size-5 flex-none"
+                        />
+                        <span>
+                          He is building{" "}
+                          <Link
+                            href="https://kettlio.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold underline underline-offset-4"
+                          >
+                            Kettlio
+                          </Link>
+                          , a SaaS app that helps gym owners run their gym
+                          management smoothly.
                         </span>
                       </li>
                       <li className="flex gap-x-3">
@@ -174,6 +233,65 @@ export default async function AboutPage() {
                     </ul>
                   </article>
                 </MotionEffect>
+
+                <section id="experience" className="mt-12">
+                  <h2 className="text-accent-foreground text-center text-2xl font-semibold tracking-tight sm:text-left">
+                    Experience
+                  </h2>
+                  <ol className="border-border mt-6 space-y-8 border-l pl-6">
+                    {EXPERIENCE.map((job) => (
+                      <li key={`${job.company}-${job.period}`} className="relative">
+                        <span
+                          aria-hidden="true"
+                          className="bg-primary ring-background absolute top-2 -left-[29px] size-2.5 rounded-full ring-4"
+                        />
+                        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                          <h3 className="text-foreground text-lg font-semibold">
+                            {job.role}
+                            <span className="text-muted-foreground font-normal">
+                              {" "}
+                              · {job.company}
+                            </span>
+                          </h3>
+                          <p className="text-muted-foreground shrink-0 text-sm">
+                            {job.period}
+                          </p>
+                        </div>
+                        <ul className="text-foreground/90 mt-2 list-disc space-y-1.5 pl-5 text-[0.95rem]">
+                          {job.highlights.map((highlight) => (
+                            <li key={highlight}>{highlight}</li>
+                          ))}
+                        </ul>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+
+                <section id="skills" className="mt-12">
+                  <h2 className="text-accent-foreground text-center text-2xl font-semibold tracking-tight sm:text-left">
+                    Skills
+                  </h2>
+                  <dl className="mt-6 space-y-5">
+                    {SKILLS.map((group) => (
+                      <div key={group.label}>
+                        <dt className="text-foreground font-semibold">
+                          {group.label}
+                        </dt>
+                        <dd className="mt-2 flex flex-wrap gap-2">
+                          {group.skills.map((skill) => (
+                            <span
+                              key={skill}
+                              className="border-border bg-accent/40 text-foreground/90 rounded-md border px-2 py-0.5 text-sm"
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+
                 <div className="mt-8 flex w-full flex-col gap-3 sm:mx-auto sm:flex-row">
                   <Link
                     href="/files/CV.pdf"

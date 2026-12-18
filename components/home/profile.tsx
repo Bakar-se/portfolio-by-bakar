@@ -3,14 +3,21 @@ import { cn } from "@/lib/utils";
 import { type Variants } from "motion/react";
 import { UserIcon } from "lucide-react";
 import { FC, memo } from "react";
-import { FaReact as ReactLogo } from "react-icons/fa";
+import {
+  FaAws as AwsLogo,
+  FaNodeJs as NodeJsLogo,
+  FaReact as ReactLogo,
+} from "react-icons/fa";
 import {
   RiNextjsFill as NextJsLogo,
   RiOpenaiFill,
-  RiOpenaiLine,
-  RiSupabaseFill as SupabaseLogo,
   RiTailwindCssFill as TailwindcssLogo,
 } from "react-icons/ri";
+import {
+  SiLangchain as LangChainLogo,
+  SiNestjs as NestJsLogo,
+  SiPostgresql as PostgresLogo,
+} from "react-icons/si";
 import { InfiniteSlider } from "../ui/animations/infinite-slider";
 import { MotionEffect } from "../ui/animations/motion-effect";
 import { ProgressiveBlur } from "../ui/animations/progressive-blur";
@@ -50,26 +57,15 @@ const Profile: FC<ProfileProps> = memo(({ className }) => {
   };
 
   const techStack = [
-    {
-      name: "React",
-      icon: ReactLogo,
-    },
-    {
-      name: "Next.js",
-      icon: NextJsLogo,
-    },
-    {
-      name: "TailwindCSS",
-      icon: TailwindcssLogo,
-    },
-    {
-      name: "OpenAI",
-      icon: RiOpenaiFill,
-    },
-    {
-      name: "Supabase",
-      icon: SupabaseLogo,
-    },
+    { name: "React", icon: ReactLogo },
+    { name: "Next.js", icon: NextJsLogo },
+    { name: "Node.js", icon: NodeJsLogo },
+    { name: "NestJS", icon: NestJsLogo },
+    { name: "PostgreSQL", icon: PostgresLogo },
+    { name: "AWS", icon: AwsLogo },
+    { name: "OpenAI", icon: RiOpenaiFill },
+    { name: "LangChain", icon: LangChainLogo },
+    { name: "TailwindCSS", icon: TailwindcssLogo },
   ];
 
   return (
@@ -113,7 +109,7 @@ const Profile: FC<ProfileProps> = memo(({ className }) => {
         <div className="space-y-2">
           <WordRotate
       className="text-foreground text-xl font-semibold"
-      words={["Software Engineer", "Full Stack Developer", "AI Engineer"]}
+      words={["Lead Software Engineer", "Full-Stack Engineer", "AI Engineer"]}
     />
         </div>
       </MotionEffect>

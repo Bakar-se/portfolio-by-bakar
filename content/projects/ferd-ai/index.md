@@ -7,6 +7,10 @@ stack:
   - TailwindCSS
   - PostgreSQL
   - Prisma
+  - OpenAI API
+  - OpenRouter
+  - LangChain
+  - LangGraph
 date: 2026-12-13
 image: cover.png
 featured: true
