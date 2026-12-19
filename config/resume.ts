@@ -19,7 +19,7 @@ export const EXPERIENCE: Experience[] = [
   {
     company: "Kettlio",
     role: "Founder & Solo Developer",
-    period: "2026 – Present",
+    period: "2025 – Present",
     highlights: [
       "Building Kettlio, my own SaaS for gyms in Pakistan, covering members, fees, reminders and receipts; live in production and still in active development.",
       "Own the product end to end as its solo developer: product design, architecture, development and deployment.",
