@@ -1,6 +1,6 @@
 ---
-title: How I Connected Obsidian to My Portfolio (and Why Not Notion)
-description: I write my blog posts in Obsidian and publish them to my Next.js portfolio with a git push. Here's why I chose that over Notion, and how the pieces fit together.
+title: How I Blog from Obsidian (and Why Not Notion)
+description: I write posts in Obsidian and publish to my Next.js portfolio with a git push. Why I chose it over Notion, and how it works.
 image: cover.png
 date: 2026-11-08
 category: Workflow

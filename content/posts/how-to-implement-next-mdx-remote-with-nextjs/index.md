@@ -1,6 +1,6 @@
 ---
 title: "Implementing next-mdx-remote in Next.js"
-description: "Learn how to implement next-mdx-remote in Next.js 15 using the App Router to dynamically render raw MDX content. This guide covers setup, serialization, and rendering for a seamless MDX integration."
+description: "Render raw MDX with next-mdx-remote in Next.js 15 and the App Router: setup, serialization and rendering, step by step."
 image: "cover.jpg"
 date: "2025-02-08"
 category: "Next.js"

@@ -27,5 +27,6 @@ export default async function Image({
     kind: "Case Study",
     title: project.title,
     detail: project.stack.join("  ·  "),
+    cta: "Read the case study",
   });
 }

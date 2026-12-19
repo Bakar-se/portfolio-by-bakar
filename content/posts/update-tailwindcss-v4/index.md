@@ -1,6 +1,6 @@
 ---
 title: "How to Update Tailwind CSS to v4 in Next.js"
-description: "Learn how to update Tailwind CSS to version 4 in your Next.js 15 project using the App Router. A step-by-step guide with easy-to-follow instructions."
+description: "A step-by-step guide to updating Tailwind CSS to v4 in a Next.js 15 project using the App Router."
 image: "cover.jpg"
 date: "2025-02-07"
 category: "Tailwind CSS"

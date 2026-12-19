@@ -27,5 +27,6 @@ export default async function Image({
     kind: post.category,
     title: post.title,
     detail: post.tags.slice(0, 4).join("  ·  "),
+    cta: "Read the post",
   });
 }

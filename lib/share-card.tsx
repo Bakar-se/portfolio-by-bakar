@@ -118,12 +118,15 @@ export async function contentShareCard({
   kind,
   title,
   detail,
+  cta,
 }: {
   /** Shown top right, e.g. a Post's category or "Case Study". */
   kind: string;
   title: string;
   /** One line under the title, e.g. tags or the Stack. */
   detail?: string;
+  /** The call-to-action on the card, e.g. "Read the post". */
+  cta: string;
 }) {
   const photo = await loadPhoto();
   return render(
@@ -167,18 +170,39 @@ export async function contentShareCard({
           <div style={{ fontSize: 28, color: COLORS.subtle }}>{detail}</div>
         ) : null}
       </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={photo}
-          alt=""
-          width={64}
-          height={64}
-          style={{ borderRadius: 9999 }}
-        />
-        <span style={{ fontSize: 28, color: COLORS.muted }}>
-          {SITE.name} · {SITE.headline}
-        </span>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={photo}
+            alt=""
+            width={64}
+            height={64}
+            style={{ borderRadius: 9999 }}
+          />
+          <span style={{ fontSize: 28, color: COLORS.muted }}>
+            {SITE.name} · {SITE.headline}
+          </span>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            padding: "14px 28px",
+            borderRadius: 9999,
+            background: COLORS.text,
+            color: "#18181b",
+            fontSize: 28,
+            fontWeight: 700,
+          }}
+        >
+          {cta} →
+        </div>
       </div>
     </div>,
   );
