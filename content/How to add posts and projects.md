@@ -73,6 +73,7 @@ Right-click **projects** → **New folder**, named after the project, for exampl
 | Property      | What to put                                                                        |
 | ------------- | ---------------------------------------------------------------------------------- |
 | `title`       | The project's name.                                                                |
+| `seoTitle`    | _(Optional)_ The full title in Google results, 50–60 characters, for example `Kettlio: My Gym Management SaaS · Muhammad Abu Bakar`. |
 | `description` | One sentence about what it is.                                                     |
 | `stack`       | The technologies it uses, for example `["Next.js", "TypeScript", "Tailwind CSS"]`. |
 | `date`        | When you built it. Projects are listed newest first, so make it accurate.          |

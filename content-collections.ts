@@ -144,6 +144,8 @@ const projects = defineCollection({
   include: ["**/*.md", "**/*.mdx"],
   schema: (z) => ({
     title: z.string(),
+    /** The full search-result title, 50–60 characters. Optional. */
+    seoTitle: z.string().nullish(),
     /** One sentence for the Case Study page, meta description and Share Card. */
     description: z.string().optional(),
     stack: z.array(z.string()),

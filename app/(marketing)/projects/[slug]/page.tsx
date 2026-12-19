@@ -9,14 +9,14 @@ import { MotionEffect } from "@/components/ui/animations/motion-effect";
 import DraftBadge from "@/components/ui/draft-badge";
 import MainTitle from "@/components/ui/main-title";
 import ScrollToTopButton from "@/components/ui/scroll-to-top-button";
+import AUTHOR from "@/config/seo/author";
 import {
   describeProject,
   getPostsAbout,
   getProject,
   getProjects,
 } from "@/lib/content";
-import AUTHOR from "@/config/seo/author";
-import { SITE } from "@/lib/metadata";
+import { projectPageTitle, SITE } from "@/lib/metadata";
 import { getBaseUrl } from "@/lib/utils";
 import { getMDXComponents } from "@/mdx-components";
 import { MDXContent } from "@content-collections/mdx/react";
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = getBaseUrl(`/projects/${project.slug}`);
   const description = describeProject(project);
   return {
-    title: project.title,
+    title: { absolute: projectPageTitle(project) },
     description,
     alternates: { canonical: url },
     openGraph: {

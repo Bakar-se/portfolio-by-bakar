@@ -16,7 +16,8 @@ export const TITLE_TEMPLATE = `%s · ${SITE.shortName}`;
 
 export function getPageHead(page: string): HeadType {
   const head = HEAD.find((entry) => entry.page === page);
-  if (!head) throw new Error(`No SEO entry for page "${page}" in config/seo/head.ts`);
+  if (!head)
+    throw new Error(`No SEO entry for page "${page}" in config/seo/head.ts`);
   return head;
 }
 
@@ -31,11 +32,11 @@ export function getPageHead(page: string): HeadType {
 export function pageMetadata(page: string): Metadata {
   const head = getPageHead(page);
   const url = getBaseUrl(head.slug);
-  // Title templates don't apply to Open Graph titles, so add the suffix here.
-  const shareTitle = TITLE_TEMPLATE.replace("%s", head.title);
+  // The configured title is already complete, so skip the title template.
+  const shareTitle = head.title;
   const imageAlt = `${SITE.name}, ${SITE.headline}`;
   return {
-    title: head.title,
+    title: { absolute: head.title },
     description: head.description,
     alternates: { canonical: url },
     openGraph: {
@@ -58,4 +59,29 @@ export function pageMetadata(page: string): Metadata {
       images: [{ url: "/twitter-image", alt: imageAlt }],
     },
   };
+}
+
+/** The longest a search-result title can be before Google truncates it. */
+export const MAX_TITLE_LENGTH = 60;
+
+/**
+ * A Project Page's title: its own `seoTitle` if it has one, otherwise the
+ * fullest of a few standard forms that fits in {@link MAX_TITLE_LENGTH}, so
+ * short project names still make a descriptive title.
+ */
+export function projectPageTitle(project: {
+  title: string;
+  seoTitle?: string | null;
+  hasCaseStudy: boolean;
+}): string {
+  if (project.seoTitle?.trim()) return project.seoTitle.trim();
+  const kind = project.hasCaseStudy ? "Case Study" : "Project";
+  const forms = [
+    `${project.title} · ${kind} by ${SITE.name}`,
+    `${project.title} · ${SITE.name}`,
+    TITLE_TEMPLATE.replace("%s", project.title),
+  ];
+  return (
+    forms.find((form) => [...form].length <= MAX_TITLE_LENGTH) ?? project.title
+  );
 }
