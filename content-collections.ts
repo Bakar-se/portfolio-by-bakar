@@ -62,6 +62,8 @@ const posts = defineCollection({
   include: ["**/*.md", "**/*.mdx"],
   schema: (z) => ({
     title: z.string(),
+    /** The full search-result title, 50–60 characters. Optional. */
+    seoTitle: z.string().nullish(),
     description: z.string(),
     /** The cover image's file name. Leave it out to use the Post's Share Card. */
     image: z.string().nullish(),

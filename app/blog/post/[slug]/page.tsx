@@ -7,12 +7,7 @@ import Heading from "@/components/heading/main";
 import { JsonLd } from "@/components/json-ld";
 import { MotionEffect } from "@/components/ui/animations/motion-effect";
 import ScrollToTopButton from "@/components/ui/scroll-to-top-button";
-import {
-  getPost,
-  getProject,
-  getProjectHref,
-  type Post,
-} from "@/lib/content";
+import { getPost, getProject, getProjectHref, type Post } from "@/lib/content";
 import { blogPostingJsonLd } from "@/lib/json-ld";
 import { buildPostMetadata, type PostSeoData } from "@/lib/post-seo";
 import { source } from "@/lib/source";
@@ -33,6 +28,7 @@ interface Props {
 function toPostSeoData(post: Post): PostSeoData {
   return {
     title: post.title,
+    seoTitle: post.seoTitle,
     description: post.description,
     date: post.date,
     updated: post.updated,

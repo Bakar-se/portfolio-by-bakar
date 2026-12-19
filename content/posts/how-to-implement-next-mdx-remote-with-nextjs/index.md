@@ -1,5 +1,6 @@
 ---
 title: "Implementing next-mdx-remote in Next.js"
+seoTitle: "Implementing next-mdx-remote in Next.js · Muhammad Abu Bakar"
 description: "Render raw MDX with next-mdx-remote in Next.js 15 and the App Router: setup, serialization and rendering, step by step."
 image: "cover.jpg"
 date: "2025-02-08"

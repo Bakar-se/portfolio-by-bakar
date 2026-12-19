@@ -1,5 +1,6 @@
 ---
 title: "How to transfer your domain to Vercel"
+seoTitle: "How to Transfer Your Domain to Vercel · Muhammad Abu Bakar"
 description: "Why transfer your domain to Vercel? Because it's easier to manage everything in one place."
 image: "cover.jpg"
 date: "2025-06-14"

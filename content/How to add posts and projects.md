@@ -38,6 +38,7 @@ Open the command palette (`Ctrl + P`), run **Templates: Insert template**, and c
 | Property      | What to put                                                                                                                                      |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `title`       | The post's title.                                                                                                                                |
+| `seoTitle`    | _(Optional)_ The full title in Google results, 50–60 characters, if `title` plus " · Bakar" comes out short.                              |
 | `description` | One or two sentences. Shown on the blog list, in Google results and when the link is shared.                                                     |
 | `image`       | _(Optional)_ The cover image's file name, for example `cover.jpg`, in the same folder. Leave it empty to use the post's generated Share Card.    |
 | `date`        | Filled in automatically (`YYYY-MM-DD`).                                                                                                          |

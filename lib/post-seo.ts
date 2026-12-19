@@ -7,6 +7,8 @@ import { truncateDescription } from "./seo";
 
 export interface PostSeoData {
   title: string;
+  /** The full search-result title, if the Post sets one. */
+  seoTitle?: string | null;
   description: string;
   date: string;
   updated?: string;
@@ -26,7 +28,10 @@ export function buildPostMetadata(post: PostSeoData, slug: string): Metadata {
 
   return {
     metadataBase: new URL(getBaseUrl()),
-    title: post.title,
+    // A seoTitle is complete, so it skips the " · Bakar" title template.
+    title: post.seoTitle?.trim()
+      ? { absolute: post.seoTitle.trim() }
+      : post.title,
     description: post.description,
     authors: [{ name: post.author, url: AUTHOR.twitterUrl }],
     alternates: {
