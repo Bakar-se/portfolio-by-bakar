@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 
   // Google Search Console ownership check
   verification: {
-    google: "iPpWBZQ_2uSD_YUGRavKJflsKxJKtS_sFVsqeASUn-E",
+    google: "FivAMQtF4XslUGY_DE0II4IDZ2Lhx6xDPlQ-ujrS-js",
   },
 
   // Author information for content attribution
