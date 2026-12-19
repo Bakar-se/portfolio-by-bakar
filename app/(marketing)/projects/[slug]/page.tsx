@@ -15,6 +15,8 @@ import {
   getProject,
   getProjects,
 } from "@/lib/content";
+import AUTHOR from "@/config/seo/author";
+import { SITE } from "@/lib/metadata";
 import { getBaseUrl } from "@/lib/utils";
 import { getMDXComponents } from "@/mdx-components";
 import { MDXContent } from "@content-collections/mdx/react";
@@ -46,12 +48,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: url },
     openGraph: {
       type: "article",
+      locale: "en",
+      siteName: SITE.name,
       url,
       title: project.title,
       description,
     },
     twitter: {
       card: "summary_large_image",
+      site: AUTHOR.twitterAddress,
+      creator: AUTHOR.twitterAddress,
       title: project.title,
       description,
     },
