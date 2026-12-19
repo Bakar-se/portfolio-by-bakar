@@ -4,7 +4,7 @@ description: "A restaurant operations platform with admin, waiter, kitchen, kios
 stack: ["Next.js", "React Native", "PostgreSQL", "Prisma", "Docker"]
 date: "2025-11-01"
 featured: true
-draft: true
+draft: false
 webUrl: null
 youtubeUrl: null
 githubUrl: null

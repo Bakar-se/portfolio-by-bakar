@@ -4,7 +4,7 @@ description: "A production tutoring SaaS I lead as its sole engineer, from archi
 stack: ["Next.js", "NestJS", "BullMQ", "MongoDB", "Socket.IO", "Twilio", "Docker", "SST", "Pulumi", "AWS", "Bitbucket", "Webflow"]
 date: "2025-12-01"
 featured: true
-draft: true
+draft: false
 webUrl: null
 youtubeUrl: null
 githubUrl: null
