@@ -84,7 +84,7 @@ export async function siteShareCard() {
           {SITE.headline}
         </div>
         <div style={{ fontSize: 28, color: COLORS.muted, marginTop: 24 }}>
-          bakar.info
+          itsbakar.vercel.app
         </div>
       </div>
     </div>,
@@ -126,7 +126,7 @@ export async function contentShareCard({
           color: COLORS.muted,
         }}
       >
-        <span>bakar.info</span>
+        <span>itsbakar.vercel.app</span>
         <span>{kind}</span>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>

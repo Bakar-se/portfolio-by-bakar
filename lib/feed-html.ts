@@ -29,7 +29,7 @@ function rehypeAbsoluteUrls({ baseUrl }: { baseUrl: string }) {
 /**
  * @param markdown - a Post's body
  * @param options.documentDir - the Post's folder relative to `content/`, for co-located images
- * @param options.baseUrl - the site's URL, e.g. `https://www.bakar.info`
+ * @param options.baseUrl - the site's URL, e.g. `https://itsbakar.vercel.app`
  */
 export function markdownToFeedHtml(
   markdown: string,

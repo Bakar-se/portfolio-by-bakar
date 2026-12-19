@@ -17,8 +17,8 @@ describe("blogPostingJsonLd", () => {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       headline: "Hello",
-      url: "https://www.bakar.info/blog/post/hello",
-      image: "https://www.bakar.info/content-assets/posts/hello/cover.jpg",
+      url: "https://itsbakar.vercel.app/blog/post/hello",
+      image: "https://itsbakar.vercel.app/content-assets/posts/hello/cover.jpg",
       datePublished: "2025-02-07",
       keywords: "Next.js, React",
     });

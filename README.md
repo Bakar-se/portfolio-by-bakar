@@ -2,7 +2,7 @@
 
 The personal site of Muhammad Abu Bakar, software engineer: Posts about what I'm learning and the Projects I've built.
 
-Live at [www.bakar.info](https://www.bakar.info).
+Live at [itsbakar.vercel.app](https://itsbakar.vercel.app).
 
 ## Stack
 
@@ -38,7 +38,7 @@ Copy `.env.example` to `.env.local` and fill in what you need:
 
 | Variable | Used for |
 | --- | --- |
-| `NEXT_PUBLIC_BASE_URL` | The site's public URL, used for canonical links, the sitemap and feeds. Defaults to `https://www.bakar.info` in production. |
+| `NEXT_PUBLIC_BASE_URL` | The site's public URL, used for canonical links, the sitemap and feeds. Defaults to `https://itsbakar.vercel.app` in production. |
 | `RESEND_API_KEY` | Sending contact form messages |
 | `RESEND_FROM` | Sender address for contact form messages (optional) |
 | `CONTACT_EMAIL` | Where contact form messages are delivered (optional) |
@@ -102,7 +102,7 @@ To say a Post is about a Project, add `project: <project-folder-name>` to the Po
 3. On dev.to, open the draft the RSS import created (its canonical URL already points here), check it, and publish it.
 4. For tutorials, Cross-post to [Hashnode](https://hashnode.com/): paste the Post and set its canonical URL to the Post on this site.
 5. Share it on LinkedIn, X and relevant [daily.dev](https://daily.dev/) Squads, adding a source tag to each link so analytics show where readers came from:
-   - `https://www.bakar.info/blog/post/my-new-post?utm_source=linkedin`
+   - `https://itsbakar.vercel.app/blog/post/my-new-post?utm_source=linkedin`
    - `?utm_source=x`
    - `?utm_source=dailydev`
 

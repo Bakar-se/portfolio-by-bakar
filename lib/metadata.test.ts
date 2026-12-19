@@ -6,10 +6,10 @@ describe("pageMetadata", () => {
     const metadata = pageMetadata("Projects");
 
     expect(metadata.alternates?.canonical).toBe(
-      "https://www.bakar.info/projects",
+      "https://itsbakar.vercel.app/projects",
     );
     expect(metadata.openGraph).toMatchObject({
-      url: "https://www.bakar.info/projects",
+      url: "https://itsbakar.vercel.app/projects",
       title: "Projects · Bakar",
       description: "Things I've built, and the stack behind each one.",
     });

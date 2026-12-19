@@ -4,7 +4,7 @@ import { markdownToFeedHtml } from "./feed-html";
 const render = (markdown: string) =>
   markdownToFeedHtml(markdown, {
     documentDir: "posts/hello",
-    baseUrl: "https://www.bakar.info",
+    baseUrl: "https://itsbakar.vercel.app",
   });
 
 describe("markdownToFeedHtml", () => {
@@ -26,10 +26,10 @@ describe("markdownToFeedHtml", () => {
     const html = render(
       "[Blog](/blog) and [elsewhere](https://example.com)\n\n![Shot](step-1.png)",
     );
-    expect(html).toContain('href="https://www.bakar.info/blog"');
+    expect(html).toContain('href="https://itsbakar.vercel.app/blog"');
     expect(html).toContain('href="https://example.com"');
     expect(html).toContain(
-      'src="https://www.bakar.info/content-assets/posts/hello/step-1.png"',
+      'src="https://itsbakar.vercel.app/content-assets/posts/hello/step-1.png"',
     );
   });
 
