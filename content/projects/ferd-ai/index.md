@@ -11,7 +11,7 @@ stack:
   - OpenRouter
   - LangChain
   - LangGraph
-date: 2026-12-13
+date: 2025-11-01
 image: cover.png
 featured: true
 draft: false

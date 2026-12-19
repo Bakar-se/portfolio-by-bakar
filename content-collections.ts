@@ -1,12 +1,12 @@
+import { posix } from "node:path";
 import AUTHOR from "@/config/seo/author";
 import { remarkContentAssets, resolveAssetUrl } from "@/lib/content-assets.mjs";
-import { hasCaseStudy, postCover } from "@/lib/content-rules";
+import { hasCaseStudy, postCover, projectCover } from "@/lib/content-rules";
 import { remarkDemoteH1 } from "@/lib/remark-demote-h1";
 import { slugify } from "@/lib/utils";
 import { defineCollection, defineConfig } from "@content-collections/core";
 import { compileMDX } from "@content-collections/mdx";
 import { transformMDX } from "@fumadocs/content-collections/configuration";
-import { posix } from "node:path";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { rehypeParseCodeBlocks } from "./shiki-rehype.mjs";
 
@@ -148,7 +148,8 @@ const projects = defineCollection({
     description: z.string().optional(),
     stack: z.array(z.string()),
     date: z.string(),
-    image: z.string(),
+    /** A screenshot's file name. Leave it out to show a generated card. */
+    image: z.string().nullish(),
     featured: z.boolean(),
     draft: z.boolean().default(false),
     webUrl: z.string().nullable(),
@@ -171,7 +172,9 @@ const projects = defineCollection({
     return {
       ...document,
       slug,
-      image: resolveAssetUrl(document.image, documentDir),
+      image: projectCover(document.image, slug, (image) =>
+        resolveAssetUrl(image, documentDir),
+      ),
       mdx,
       hasCaseStudy: hasCaseStudy(document),
     };

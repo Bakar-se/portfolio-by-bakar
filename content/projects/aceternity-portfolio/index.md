@@ -4,7 +4,7 @@ description: "My previous portfolio site, built with Next.js, TypeScript and the
 stack: ["Next.js", "TypeScript", "Aceternity UI"]
 date: "2023-07-01"
 image: "portfolio.png"
-featured: true
+featured: false
 webUrl: "https://portfolio-by-bakar.vercel.app/"
 youtubeUrl: "https://youtu.be/hbHWVR-_UHc?si=IKBd11fTPVtMnSsm"
 githubUrl: "https://github.com/Bakar-se/portfolio"

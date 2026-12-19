@@ -1,0 +1,11 @@
+---
+title: "HR Operations CRM"
+description: "An HR operations CRM for employee records, salaries, leave, job applications and onboarding."
+stack: ["React", "Express", "Node.js", "Mongoose", "MongoDB"]
+date: "2024-04-01"
+featured: true
+draft: false
+webUrl: null
+youtubeUrl: null
+githubUrl: null
+---

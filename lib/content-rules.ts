@@ -38,6 +38,17 @@ export function lastUpdated(post: { date: string; updated?: string }): string {
   return post.updated ?? post.date;
 }
 
+type ResolveImage = (image: string) => string;
+
+/** The document's own image if it names one, otherwise the fallback. */
+function coverOr(
+  image: string | null | undefined,
+  fallback: string,
+  resolve: ResolveImage,
+): string {
+  return image?.trim() ? resolve(image.trim()) : fallback;
+}
+
 /**
  * A Post's cover image: its own `image`, or its Share Card when it has none,
  * so the cover can't fall out of step with the Post's title.
@@ -45,7 +56,19 @@ export function lastUpdated(post: { date: string; updated?: string }): string {
 export function postCover(
   image: string | null | undefined,
   slug: string,
-  resolve: (image: string) => string,
+  resolve: ResolveImage,
 ): string {
-  return image?.trim() ? resolve(image.trim()) : `/blog/post/${slug}/opengraph-image`;
+  return coverOr(image, `/blog/post/${slug}/opengraph-image`, resolve);
+}
+
+/**
+ * A Project's image: its own screenshot, or a generated card with its title
+ * and Stack when it has none yet (see `app/(marketing)/projects/[slug]/cover`).
+ */
+export function projectCover(
+  image: string | null | undefined,
+  slug: string,
+  resolve: ResolveImage,
+): string {
+  return coverOr(image, `/projects/${slug}/cover`, resolve);
 }

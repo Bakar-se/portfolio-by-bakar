@@ -1,0 +1,11 @@
+---
+title: "Fora (Orby POS)"
+description: "A restaurant operations platform with admin, waiter, kitchen, kiosk and staff apps, built across web and mobile."
+stack: ["Next.js", "React Native", "PostgreSQL", "Prisma", "Docker"]
+date: "2025-11-01"
+featured: true
+draft: true
+webUrl: null
+youtubeUrl: null
+githubUrl: null
+---

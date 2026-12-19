@@ -4,7 +4,7 @@ description: "My earlier developer blog, with posts on software engineering writ
 stack: ["Next.js", "Shadcn", "Markdown"]
 date: "2023-07-01"
 image: "devinsights.png"
-featured: true
+featured: false
 webUrl: "https://devinsights-by-bakar.vercel.app/"
 youtubeUrl: null
 githubUrl: "https://github.com/Bakar-se/devinsights"

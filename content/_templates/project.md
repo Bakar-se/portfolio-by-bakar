@@ -3,7 +3,7 @@ title: ""
 description: ""
 stack: []
 date: "{{date}}"
-image: "cover.png"
+image: ""
 featured: false
 draft: true
 webUrl: null

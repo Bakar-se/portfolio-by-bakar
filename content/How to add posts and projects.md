@@ -76,7 +76,7 @@ Right-click **projects** → **New folder**, named after the project, for exampl
 | `description` | One sentence about what it is.                                                     |
 | `stack`       | The technologies it uses, for example `["Next.js", "TypeScript", "Tailwind CSS"]`. |
 | `date`        | When you built it. Projects are listed newest first, so make it accurate.          |
-| `image`       | A screenshot's file name, for example `cover.png`, in the same folder.             |
+| `image`       | _(Optional)_ A screenshot's file name, for example `cover.png`, in the same folder. Leave it empty to show a generated card with the title and stack. |
 | `featured`    | `true` to show it on the home page and in the Projects menu.                       |
 | `webUrl`      | The live site, or `null`.                                                          |
 | `githubUrl`   | The code, or `null`.                                                               |

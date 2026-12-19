@@ -5,6 +5,7 @@ import {
   newestFirst,
   postCover,
   postsAbout,
+  projectCover,
   visible,
 } from "./content-rules";
 
@@ -109,6 +110,22 @@ describe("postCover", () => {
       expect(postCover(image, "hello", resolve)).toBe(
         "/blog/post/hello/opengraph-image",
       );
+    }
+  });
+});
+
+describe("projectCover", () => {
+  const resolve = (image: string) => `/content-assets/projects/shop/${image}`;
+
+  it("uses the Project's own screenshot when it has one", () => {
+    expect(projectCover("shot.png", "shop", resolve)).toBe(
+      "/content-assets/projects/shop/shot.png",
+    );
+  });
+
+  it("falls back to the generated card when it has none", () => {
+    for (const image of [undefined, null, ""]) {
+      expect(projectCover(image, "shop", resolve)).toBe("/projects/shop/cover");
     }
   });
 });
