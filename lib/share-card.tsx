@@ -83,8 +83,30 @@ export async function siteShareCard() {
         <div style={{ fontSize: 40, color: COLORS.subtle }}>
           {SITE.headline}
         </div>
-        <div style={{ fontSize: 28, color: COLORS.muted, marginTop: 24 }}>
-          itsbakar.vercel.app
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 24,
+            marginTop: 24,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              padding: "14px 28px",
+              borderRadius: 9999,
+              background: COLORS.text,
+              color: "#18181b",
+              fontSize: 28,
+              fontWeight: 700,
+            }}
+          >
+            See my work →
+          </div>
+          <div style={{ fontSize: 28, color: COLORS.muted }}>
+            itsbakar.vercel.app
+          </div>
         </div>
       </div>
     </div>,
