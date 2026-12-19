@@ -83,10 +83,12 @@ Right-click **projects** → **New folder**, named after the project, for exampl
 | `youtubeUrl`  | A demo video, or `null`.                                                           |
 | `draft`       | Leave it as `true` until it's ready.                                               |
 
-### 3. Card only, or a Case Study?
+### 3. Write a Case Study (optional)
 
-- **Leave the body empty:** the project is a card on the Projects page.
-- **Write a body:** the project also gets its own **Case Study** page at `/projects/my-project`, linked from its card. A good Case Study covers the problem, your role, the decisions you made and the result, with screenshots.
+Every project gets its own page at `/projects/my-project`, linked from its card, showing its screenshot, stack and links.
+
+- **Leave the body empty:** that page is all it shows.
+- **Write a body:** it becomes the project's **Case Study**, shown on the same page. A good Case Study covers the problem, your role, the decisions you made and the result, with screenshots.
 
 ---
 

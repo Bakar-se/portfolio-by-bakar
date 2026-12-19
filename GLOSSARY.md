@@ -14,9 +14,13 @@ _Avoid_: Blog, article, doc
 A piece of work Bakar built, shown as a card with its stack and links.
 _Avoid_: Work, portfolio item, app
 
+**Project Page**:
+The page at `/projects/<slug>` that every Project has, showing its image, stack and links, and its Case Study if it has one.
+_Avoid_: Project detail page
+
 **Case Study**:
-An optional long-form write-up attached to a Project, explaining the problem, the role Bakar played and the decisions behind it.
-_Avoid_: Project page, project post
+An optional long-form write-up attached to a Project and shown on its Project Page, explaining the problem, the role Bakar played and the decisions behind it.
+_Avoid_: Project post
 
 **Featured Project**:
 A Project picked to appear on the home page and in the navigation.

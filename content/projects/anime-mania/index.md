@@ -1,5 +1,6 @@
 ---
 title: "Anime Mania"
+description: "An anime discovery site for browsing popular series, with a dark theme and Framer Motion animations."
 stack: ["React", "TypeScript", "TailwindCSS", "Framer Motion"]
 date: "2023-07-01"
 image: "anime-mania.png"

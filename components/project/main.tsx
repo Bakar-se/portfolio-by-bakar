@@ -48,7 +48,6 @@ const ProjectImages: FC<{ image: string; title: string }> = ({
 
 const ProjectItem: FC<Props> = ({ project, className }) => {
   const href = getProjectHref(project);
-  const isExternal = /^https?:///.test(href);
 
   return (
     <FadeUp delay={0.6} duration={0.3}>
@@ -66,13 +65,9 @@ const ProjectItem: FC<Props> = ({ project, className }) => {
           <article className="z-1 mx-auto mt-4 gap-x-4 px-8 py-4 pb-3 text-center sm:px-10 sm:pb-0">
             {project.draft && <DraftBadge className="mb-3" />}
             <h2 className="text-accent-foreground text-3xl font-bold tracking-tight text-pretty sm:text-4xl">
-              {project.hasCaseStudy ? (
-                <Link href={href} className="hover:underline">
-                  {project.title}
-                </Link>
-              ) : (
-                project.title
-              )}
+              <Link href={href} className="hover:underline">
+                {project.title}
+              </Link>
             </h2>
 
             <Stack stack={project.stack} className="mx-auto mt-4" />
@@ -94,8 +89,6 @@ const ProjectItem: FC<Props> = ({ project, className }) => {
         <div className="mt-6 px-8">
           <Link
             href={href}
-            target={isExternal ? "_blank" : undefined}
-            rel={isExternal ? "noopener noreferrer" : undefined}
             className="group"
             aria-label={
               project.hasCaseStudy

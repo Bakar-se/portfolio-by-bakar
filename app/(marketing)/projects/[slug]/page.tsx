@@ -11,9 +11,9 @@ import MainTitle from "@/components/ui/main-title";
 import ScrollToTopButton from "@/components/ui/scroll-to-top-button";
 import {
   describeProject,
-  getCaseStudies,
   getPostsAbout,
   getProject,
+  getProjects,
 } from "@/lib/content";
 import { getBaseUrl } from "@/lib/utils";
 import { getMDXComponents } from "@/mdx-components";
@@ -27,20 +27,15 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-function getCaseStudy(slug: string) {
-  const project = getProject(slug);
-  return project?.hasCaseStudy ? project : undefined;
-}
-
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return getCaseStudies().map((project) => ({ slug: project.slug }));
+  return getProjects().map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = getCaseStudy(slug);
+  const project = getProject(slug);
   if (!project) notFound();
 
   const url = getBaseUrl(`/projects/${project.slug}`);
@@ -63,9 +58,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function CaseStudyPage({ params }: Props) {
+/** The Project Page: every Project has one, with its Case Study if written. */
+export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
-  const project = getCaseStudy(slug);
+  const project = getProject(slug);
   if (!project) notFound();
 
   const posts = getPostsAbout(project);
@@ -112,9 +108,11 @@ export default async function CaseStudyPage({ params }: Props) {
             liveDemoUrl={project.webUrl ?? project.youtubeUrl}
           />
 
-          <article className="prose dark:prose-invert mx-auto mt-10">
-            <MDXContent code={project.mdx} components={getMDXComponents()} />
-          </article>
+          {project.hasCaseStudy && (
+            <article className="prose dark:prose-invert mx-auto mt-10">
+              <MDXContent code={project.mdx} components={getMDXComponents()} />
+            </article>
+          )}
 
           {posts.length > 0 && (
             <section className="mt-16" aria-labelledby="related-posts">

@@ -1,5 +1,6 @@
 ---
 title: "Nexcent Landing Page"
+description: "A responsive landing page for a SaaS company, built from scratch with plain HTML, CSS and JavaScript."
 stack: ["HTML", "CSS", "JS"]
 date: "2023-04-02"
 image: "nexcent.png"

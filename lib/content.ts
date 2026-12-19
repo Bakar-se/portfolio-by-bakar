@@ -32,11 +32,6 @@ export function getProject(slug: string): Project | undefined {
   return getProjects().find((project) => project.slug === slug);
 }
 
-/** Projects with a Case Study page at `/projects/<slug>`. */
-export function getCaseStudies(): Project[] {
-  return getProjects().filter((project) => project.hasCaseStudy);
-}
-
 /** The Posts about a Project, newest first. */
 export function getPostsAbout(project: Project): Post[] {
   return postsAbout(getPosts(), project.slug);
@@ -55,15 +50,9 @@ export function getFeaturedProjects(): Project[] {
   return getProjects().filter((project) => project.featured);
 }
 
-/**
- * Where a Project card or menu item links to: its Case Study if it has one,
- * otherwise the live site, code or video.
- */
+/** Where a Project card or menu item links to: the Project Page. */
 export function getProjectHref(project: Project): string {
-  if (project.hasCaseStudy) return `/projects/${project.slug}`;
-  return (
-    project.webUrl ?? project.githubUrl ?? project.youtubeUrl ?? "/projects"
-  );
+  return `/projects/${project.slug}`;
 }
 
 /** The slice of a Featured Project the client-side projects menu needs. */

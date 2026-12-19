@@ -1,4 +1,4 @@
-import { getCaseStudies, getProject } from "@/lib/content";
+import { getProject, getProjects } from "@/lib/content";
 import {
   contentShareCard,
   SHARE_CARD_CONTENT_TYPE,
@@ -11,7 +11,7 @@ export const size = SHARE_CARD_SIZE;
 export const contentType = SHARE_CARD_CONTENT_TYPE;
 
 export function generateStaticParams() {
-  return getCaseStudies().map((project) => ({ slug: project.slug }));
+  return getProjects().map((project) => ({ slug: project.slug }));
 }
 
 export default async function Image({
@@ -21,12 +21,12 @@ export default async function Image({
 }) {
   const { slug } = await params;
   const project = getProject(slug);
-  if (!project?.hasCaseStudy) notFound();
+  if (!project) notFound();
 
   return contentShareCard({
-    kind: "Case Study",
+    kind: project.hasCaseStudy ? "Case Study" : "Project",
     title: project.title,
     detail: project.stack.join("  ·  "),
-    cta: "Read the case study",
+    cta: project.hasCaseStudy ? "Read the case study" : "View the project",
   });
 }

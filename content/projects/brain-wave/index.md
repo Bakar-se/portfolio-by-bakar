@@ -1,5 +1,6 @@
 ---
 title: "BrainWave"
+description: "A landing page for Brainwave, an AI chat app concept, with animated sections built in React and Framer Motion."
 stack: ["React", "TypeScript", "TailwindCSS", "Framer Motion"]
 date: "2023-07-01"
 image: "brainwave.png"

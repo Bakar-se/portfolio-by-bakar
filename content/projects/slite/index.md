@@ -1,5 +1,6 @@
 ---
 title: "Slite Landing Page"
+description: "A rebuild of the Slite knowledge-base landing page, using HTML, Tailwind CSS and JavaScript."
 stack: ["HTML", "TailwindCSS", "JS"]
 date: "2023-04-02"
 image: "slite.png"

@@ -1,4 +1,4 @@
-import { getCaseStudies, getPosts } from "@/lib/content";
+import { getPosts, getProjects } from "@/lib/content";
 import { lastUpdated } from "@/lib/content-rules";
 import { getBaseUrl } from "@/lib/utils";
 import type { MetadataRoute } from "next";
@@ -16,10 +16,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(lastUpdated(post)),
   }));
 
-  const caseStudies = getCaseStudies().map((project) => ({
+  const projects = getProjects().map((project) => ({
     url: getBaseUrl(`/projects/${project.slug}`),
     lastModified: new Date(project.date),
   }));
 
-  return [...staticPages, ...posts, ...caseStudies];
+  return [...staticPages, ...posts, ...projects];
 }
