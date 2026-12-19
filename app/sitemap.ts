@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const projects = getProjects().map((project) => ({
     url: getBaseUrl(`/projects/${project.slug}`),
-    lastModified: new Date(project.date),
+    lastModified: new Date(lastUpdated(project)),
   }));
 
   return [...staticPages, ...posts, ...projects];

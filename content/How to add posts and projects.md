@@ -78,6 +78,7 @@ Right-click **projects** → **New folder**, named after the project, for exampl
 | `description` | One sentence about what it is.                                                     |
 | `stack`       | The technologies it uses, for example `["Next.js", "TypeScript", "Tailwind CSS"]`. |
 | `date`        | When you built it. Projects are listed newest first, so make it accurate.          |
+| `updated`     | _(Optional)_ If you substantially revise the project or its Case Study, add the date. It tells Google to recrawl the page. |
 | `image`       | _(Optional)_ A screenshot's file name, for example `cover.png`, in the same folder. Leave it empty to show a generated card with the title and stack. |
 | `featured`    | `true` to show it on the home page and in the Projects menu.                       |
 | `webUrl`      | The live site, or `null`.                                                          |

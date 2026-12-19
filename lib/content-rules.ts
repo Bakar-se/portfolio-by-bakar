@@ -33,9 +33,9 @@ export function postsAbout<T extends { project?: string }>(
   return posts.filter((post) => post.project === projectSlug);
 }
 
-/** When a Post last changed: its `updated` date, or when it was published. */
-export function lastUpdated(post: { date: string; updated?: string }): string {
-  return post.updated ?? post.date;
+/** When a Post or Project last changed: its `updated` date, or its `date`. */
+export function lastUpdated(item: { date: string; updated?: string }): string {
+  return item.updated ?? item.date;
 }
 
 type ResolveImage = (image: string) => string;

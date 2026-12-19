@@ -153,6 +153,8 @@ const projects = defineCollection({
     description: z.string().optional(),
     stack: z.array(z.string()),
     date: z.string(),
+    /** When the Project Page last changed meaningfully, if after `date`. */
+    updated: z.string().optional(),
     /** A screenshot's file name. Leave it out to show a generated card. */
     image: z.string().nullish(),
     featured: z.boolean(),
