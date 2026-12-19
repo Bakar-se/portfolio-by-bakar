@@ -42,6 +42,11 @@ export const metadata: Metadata = {
   description: page.description,
   referrer: "origin-when-cross-origin",
 
+  // Google Search Console ownership check
+  verification: {
+    google: "iPpWBZQ_2uSD_YUGRavKJflsKxJKtS_sFVsqeASUn-E",
+  },
+
   // Author information for content attribution
   authors: [
     {
