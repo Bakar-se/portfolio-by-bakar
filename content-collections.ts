@@ -76,6 +76,8 @@ const posts = defineCollection({
     category: z.string(),
     tags: z.array(z.string()),
     draft: z.boolean().default(false),
+    /** Keep this Post out of search results, while it stays on the site. */
+    noindex: z.boolean().default(false),
     /** The slug of the Project this Post is about, if any. */
     project: z.string().optional(),
   }),
@@ -159,6 +161,8 @@ const projects = defineCollection({
     image: z.string().nullish(),
     featured: z.boolean(),
     draft: z.boolean().default(false),
+    /** Keep this Project Page out of search results, while it stays on the site. */
+    noindex: z.boolean().default(false),
     webUrl: z.string().nullable(),
     youtubeUrl: z.string().nullable(),
     githubUrl: z.string().nullable(),

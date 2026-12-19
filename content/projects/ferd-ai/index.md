@@ -14,6 +14,7 @@ stack:
 date: 2025-11-01
 image: cover.png
 featured: true
+noindex: false
 draft: false
 webUrl:
 youtubeUrl:

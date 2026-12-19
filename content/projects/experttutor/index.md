@@ -6,6 +6,7 @@ stack: ["Next.js", "NestJS", "BullMQ", "MongoDB", "Socket.IO", "Twilio", "Docker
 date: "2025-12-01"
 image: "cover.jpg"
 featured: true
+noindex: false
 draft: false
 webUrl: null
 youtubeUrl: null

@@ -6,6 +6,7 @@ date: "{{date}}"
 category: ""
 tags: []
 draft: true
+noindex: false
 ---
 
 Start writing here. Don't repeat the title as a heading: the page already shows it.

@@ -33,6 +33,14 @@ export function postsAbout<T extends { project?: string }>(
   return posts.filter((post) => post.project === projectSlug);
 }
 
+/**
+ * Whether a Post or Project Page should appear in search results: yes, unless
+ * its `noindex` switch is on. It stays on the site either way.
+ */
+export function isSearchIndexed(item: { noindex?: boolean }): boolean {
+  return !item.noindex;
+}
+
 /** When a Post or Project last changed: its `updated` date, or its `date`. */
 export function lastUpdated(item: { date: string; updated?: string }): string {
   return item.updated ?? item.date;

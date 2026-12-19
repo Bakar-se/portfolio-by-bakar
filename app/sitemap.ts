@@ -1,5 +1,5 @@
 import { getPosts, getProjects } from "@/lib/content";
-import { lastUpdated } from "@/lib/content-rules";
+import { isSearchIndexed, lastUpdated } from "@/lib/content-rules";
 import { getBaseUrl } from "@/lib/utils";
 import type { MetadataRoute } from "next";
 
@@ -11,15 +11,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     (path) => ({ url: getBaseUrl(path) }),
   );
 
-  const posts = getPosts().map((post) => ({
-    url: getBaseUrl(`/blog/post/${post.slug}`),
-    lastModified: new Date(lastUpdated(post)),
-  }));
+  const posts = getPosts()
+    .filter(isSearchIndexed)
+    .map((post) => ({
+      url: getBaseUrl(`/blog/post/${post.slug}`),
+      lastModified: new Date(lastUpdated(post)),
+    }));
 
-  const projects = getProjects().map((project) => ({
-    url: getBaseUrl(`/projects/${project.slug}`),
-    lastModified: new Date(lastUpdated(project)),
-  }));
+  const projects = getProjects()
+    .filter(isSearchIndexed)
+    .map((project) => ({
+      url: getBaseUrl(`/projects/${project.slug}`),
+      lastModified: new Date(lastUpdated(project)),
+    }));
 
   return [...staticPages, ...posts, ...projects];
 }

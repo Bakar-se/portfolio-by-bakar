@@ -1,7 +1,7 @@
 import AUTHOR from "@/config/seo/author";
 import { getBaseUrl } from "@/lib/utils";
 import type { Metadata } from "next";
-import { lastUpdated } from "./content-rules";
+import { isSearchIndexed, lastUpdated } from "./content-rules";
 import { SITE } from "./metadata";
 import { truncateDescription } from "./seo";
 
@@ -16,6 +16,8 @@ export interface PostSeoData {
   tags: string[];
   image?: string;
   author: string;
+  /** Keep the Post out of search results. */
+  noindex?: boolean;
 }
 
 export function getPostCanonicalUrl(slug: string): string {
@@ -38,7 +40,7 @@ export function buildPostMetadata(post: PostSeoData, slug: string): Metadata {
       canonical,
     },
     robots: {
-      index: true,
+      index: isSearchIndexed(post),
       follow: true,
     },
     openGraph: {

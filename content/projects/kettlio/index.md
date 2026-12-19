@@ -6,6 +6,7 @@ stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "NextAuth", "TanStack Q
 date: "2026-12-19"
 image: "cover.jpg"
 featured: true
+noindex: false
 draft: false
 webUrl: "https://www.kettlio.com"
 youtubeUrl: null

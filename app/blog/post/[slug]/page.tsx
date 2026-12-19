@@ -36,6 +36,7 @@ function toPostSeoData(post: Post): PostSeoData {
     tags: post.tags,
     image: post.image,
     author: post.author,
+    noindex: post.noindex,
   };
 }
 

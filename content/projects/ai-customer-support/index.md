@@ -6,6 +6,7 @@ stack: ["LangChain", "LangGraph", "Gemini", "FAISS", "RAG", "Pydantic"]
 date: "2026-02-01"
 image: "cover.png"
 featured: true
+noindex: false
 draft: false
 webUrl: null
 youtubeUrl: null

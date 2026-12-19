@@ -6,6 +6,7 @@ stack: ["Next.js", "NextAuth", "Prisma", "PostgreSQL", "Cloudflare", "Steam API"
 date: "2025-06-01"
 image: "cover.jpg"
 featured: true
+noindex: false
 draft: false
 webUrl: null
 youtubeUrl: null

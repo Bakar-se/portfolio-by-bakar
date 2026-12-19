@@ -45,6 +45,7 @@ Open the command palette (`Ctrl + P`), run **Templates: Insert template**, and c
 | `category`    | One topic, for example `Next.js` or `Workflow`.                                                                                                  |
 | `tags`        | A few keywords.                                                                                                                                  |
 | `draft`       | Leave it as `true` while writing.                                                                                                                |
+| `noindex`     | `false` by default. Set it to `true` to keep the post out of Google; it stays on the blog and in the RSS feed.                                   |
 | `project`     | _(Optional)_ The folder name of a project this post is about, for example `brain-wave`. The post then appears on that project's Case Study page. |
 | `updated`     | _(Optional)_ If you substantially revise a post after publishing, add the date.                                                                  |
 
@@ -81,6 +82,7 @@ Right-click **projects** → **New folder**, named after the project, for exampl
 | `updated`     | _(Optional)_ If you substantially revise the project or its Case Study, add the date. It tells Google to recrawl the page. |
 | `image`       | _(Optional)_ A screenshot's file name, for example `cover.png`, in the same folder. Leave it empty to show a generated card with the title and stack. |
 | `featured`    | `true` to show it on the home page and in the Projects menu.                       |
+| `noindex`     | `false` by default. Set it to `true` to keep the project out of Google, for example a small practice build; it stays on the site. |
 | `webUrl`      | The live site, or `null`.                                                          |
 | `githubUrl`   | The code, or `null`.                                                               |
 | `youtubeUrl`  | A demo video, or `null`.                                                           |

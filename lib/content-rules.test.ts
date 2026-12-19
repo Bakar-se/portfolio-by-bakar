@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   hasCaseStudy,
+  isSearchIndexed,
   lastUpdated,
   newestFirst,
   postCover,
@@ -127,5 +128,16 @@ describe("projectCover", () => {
     for (const image of [undefined, null, ""]) {
       expect(projectCover(image, "shop", resolve)).toBe("/projects/shop/cover");
     }
+  });
+});
+
+describe("isSearchIndexed", () => {
+  it("indexes by default", () => {
+    expect(isSearchIndexed({})).toBe(true);
+    expect(isSearchIndexed({ noindex: false })).toBe(true);
+  });
+
+  it("keeps out of search when noindex is on", () => {
+    expect(isSearchIndexed({ noindex: true })).toBe(false);
   });
 });

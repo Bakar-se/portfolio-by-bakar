@@ -16,6 +16,7 @@ import {
   getProject,
   getProjects,
 } from "@/lib/content";
+import { isSearchIndexed } from "@/lib/content-rules";
 import { projectPageTitle, SITE } from "@/lib/metadata";
 import { getBaseUrl } from "@/lib/utils";
 import { getMDXComponents } from "@/mdx-components";
@@ -46,6 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: projectPageTitle(project) },
     description,
     alternates: { canonical: url },
+    robots: { index: isSearchIndexed(project), follow: true },
     openGraph: {
       type: "article",
       locale: "en",

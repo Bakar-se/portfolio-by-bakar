@@ -6,6 +6,7 @@ stack: ["Next.js", "React Native", "PostgreSQL", "Prisma", "Docker"]
 date: "2025-11-01"
 image: "cover.jpg"
 featured: true
+noindex: false
 draft: false
 webUrl: null
 youtubeUrl: null
