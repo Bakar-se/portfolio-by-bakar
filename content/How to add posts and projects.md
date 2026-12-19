@@ -35,21 +35,23 @@ Inside that folder, create a new note called **`index`**. It must be called `ind
 
 Open the command palette (`Ctrl + P`), run **Templates: Insert template**, and choose **post**. Fill in the properties at the top:
 
-| Property | What to put |
-| --- | --- |
-| `title` | The post's title. |
-| `description` | One or two sentences. Shown on the blog list, in Google results and when the link is shared. |
-| `image` | The cover image's file name, for example `cover.jpg`. The file must be in the same folder. |
-| `date` | Filled in automatically (`YYYY-MM-DD`). |
-| `category` | One topic, for example `Next.js` or `Workflow`. |
-| `tags` | A few keywords. |
-| `draft` | Leave it as `true` while writing. |
-| `project` | *(Optional)* The folder name of a project this post is about, for example `brain-wave`. The post then appears on that project's Case Study page. |
-| `updated` | *(Optional)* If you substantially revise a post after publishing, add the date. |
+| Property      | What to put                                                                                                                                      |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `title`       | The post's title.                                                                                                                                |
+| `description` | One or two sentences. Shown on the blog list, in Google results and when the link is shared.                                                     |
+| `image`       | _(Optional)_ The cover image's file name, for example `cover.jpg`, in the same folder. Leave it empty to use the post's generated Share Card.    |
+| `date`        | Filled in automatically (`YYYY-MM-DD`).                                                                                                          |
+| `category`    | One topic, for example `Next.js` or `Workflow`.                                                                                                  |
+| `tags`        | A few keywords.                                                                                                                                  |
+| `draft`       | Leave it as `true` while writing.                                                                                                                |
+| `project`     | _(Optional)_ The folder name of a project this post is about, for example `brain-wave`. The post then appears on that project's Case Study page. |
+| `updated`     | _(Optional)_ If you substantially revise a post after publishing, add the date.                                                                  |
 
-### 4. Add a cover image
+### 4. Add a cover image (optional)
 
-Drag an image into the post's folder (a 1200 × 630 image looks best) and make sure its file name matches `image:`.
+You don't need one. With `image:` left empty, the post uses its generated Share Card (title, category and tags on a dark card), which always matches the current title.
+
+For your own cover instead, drag an image into the post's folder (a 1200 × 630 image looks best) and put its file name in `image:`. Don't use a screenshot of the Share Card: it won't update when the title changes.
 
 ### 5. Write
 
@@ -68,18 +70,18 @@ Right-click **projects** → **New folder**, named after the project, for exampl
 
 ### 2. Fill in the properties
 
-| Property | What to put |
-| --- | --- |
-| `title` | The project's name. |
-| `description` | One sentence about what it is. |
-| `stack` | The technologies it uses, for example `["Next.js", "TypeScript", "Tailwind CSS"]`. |
-| `date` | When you built it. Projects are listed newest first, so make it accurate. |
-| `image` | A screenshot's file name, for example `cover.png`, in the same folder. |
-| `featured` | `true` to show it on the home page and in the Projects menu. |
-| `webUrl` | The live site, or `null`. |
-| `githubUrl` | The code, or `null`. |
-| `youtubeUrl` | A demo video, or `null`. |
-| `draft` | Leave it as `true` until it's ready. |
+| Property      | What to put                                                                        |
+| ------------- | ---------------------------------------------------------------------------------- |
+| `title`       | The project's name.                                                                |
+| `description` | One sentence about what it is.                                                     |
+| `stack`       | The technologies it uses, for example `["Next.js", "TypeScript", "Tailwind CSS"]`. |
+| `date`        | When you built it. Projects are listed newest first, so make it accurate.          |
+| `image`       | A screenshot's file name, for example `cover.png`, in the same folder.             |
+| `featured`    | `true` to show it on the home page and in the Projects menu.                       |
+| `webUrl`      | The live site, or `null`.                                                          |
+| `githubUrl`   | The code, or `null`.                                                               |
+| `youtubeUrl`  | A demo video, or `null`.                                                           |
+| `draft`       | Leave it as `true` until it's ready.                                               |
 
 ### 3. Card only, or a Case Study?
 
@@ -131,9 +133,10 @@ git push
 ## Troubleshooting
 
 **The post isn't on the live site.**
+
 - Is it still `draft: true`?
 - Did the push go to `main`? Run `git branch --show-current` in the repo.
-- Are you looking at the right address? Use `portfolio-by-bakar-zibb.vercel.app` (or `bakar.info` once the domain works), not a per-deployment link, which asks you to log in to Vercel.
+- Are you looking at the right address? Use `itsbakar.vercel.app` (or `bakar.info` once the domain works), not a per-deployment link, which asks you to log in to Vercel.
 - Hard-refresh with `Ctrl + Shift + R`.
 
 **Obsidian Git says something is "outside the vault".** That's a notice, not an error. Some changed files are outside `content/`, and Obsidian Git doesn't commit those. Commit them from a terminal (see **Publish** above).

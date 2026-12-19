@@ -3,6 +3,7 @@ import {
   hasCaseStudy,
   lastUpdated,
   newestFirst,
+  postCover,
   postsAbout,
   visible,
 } from "./content-rules";
@@ -91,5 +92,23 @@ describe("lastUpdated", () => {
 
   it("falls back to the publish date", () => {
     expect(lastUpdated({ date: "2025-01-01" })).toBe("2025-01-01");
+  });
+});
+
+describe("postCover", () => {
+  const resolve = (image: string) => `/content-assets/posts/hello/${image}`;
+
+  it("uses the Post's own image when it has one", () => {
+    expect(postCover("cover.jpg", "hello", resolve)).toBe(
+      "/content-assets/posts/hello/cover.jpg",
+    );
+  });
+
+  it("falls back to the Post's Share Card when it has none", () => {
+    for (const image of [undefined, null, "", "  "]) {
+      expect(postCover(image, "hello", resolve)).toBe(
+        "/blog/post/hello/opengraph-image",
+      );
+    }
   });
 });

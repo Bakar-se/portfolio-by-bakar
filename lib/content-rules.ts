@@ -37,3 +37,15 @@ export function postsAbout<T extends { project?: string }>(
 export function lastUpdated(post: { date: string; updated?: string }): string {
   return post.updated ?? post.date;
 }
+
+/**
+ * A Post's cover image: its own `image`, or its Share Card when it has none,
+ * so the cover can't fall out of step with the Post's title.
+ */
+export function postCover(
+  image: string | null | undefined,
+  slug: string,
+  resolve: (image: string) => string,
+): string {
+  return image?.trim() ? resolve(image.trim()) : `/blog/post/${slug}/opengraph-image`;
+}

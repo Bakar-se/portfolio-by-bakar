@@ -125,8 +125,8 @@ export async function contentShareCard({
   title: string;
   /** One line under the title, e.g. tags or the Stack. */
   detail?: string;
-  /** The call-to-action on the card, e.g. "Read the post". */
-  cta: string;
+  /** The call-to-action on the card, e.g. "Read the post". Omit for none. */
+  cta?: string;
 }) {
   const photo = await loadPhoto();
   return render(
@@ -190,19 +190,21 @@ export async function contentShareCard({
             {SITE.name} · {SITE.headline}
           </span>
         </div>
-        <div
-          style={{
-            display: "flex",
-            padding: "14px 28px",
-            borderRadius: 9999,
-            background: COLORS.text,
-            color: "#18181b",
-            fontSize: 28,
-            fontWeight: 700,
-          }}
-        >
-          {cta} →
-        </div>
+        {cta ? (
+          <div
+            style={{
+              display: "flex",
+              padding: "14px 28px",
+              borderRadius: 9999,
+              background: COLORS.text,
+              color: "#18181b",
+              fontSize: 28,
+              fontWeight: 700,
+            }}
+          >
+            {cta} →
+          </div>
+        ) : null}
       </div>
     </div>,
   );

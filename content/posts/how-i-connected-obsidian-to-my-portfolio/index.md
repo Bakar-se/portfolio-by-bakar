@@ -1,7 +1,6 @@
 ---
 title: How I Blog from Obsidian (and Why Not Notion)
 description: I write posts in Obsidian and publish to my Next.js portfolio with a git push. Why I chose it over Notion, and how it works.
-image: cover.png
 date: 2026-11-08
 category: Workflow
 tags:

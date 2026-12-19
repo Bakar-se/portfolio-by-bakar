@@ -1,7 +1,7 @@
 ---
 title: ""
 description: ""
-image: "cover.jpg"
+image: ""
 date: "{{date}}"
 category: ""
 tags: []

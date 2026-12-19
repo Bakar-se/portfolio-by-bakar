@@ -1,6 +1,6 @@
 import AUTHOR from "@/config/seo/author";
 import { remarkContentAssets, resolveAssetUrl } from "@/lib/content-assets.mjs";
-import { hasCaseStudy } from "@/lib/content-rules";
+import { hasCaseStudy, postCover } from "@/lib/content-rules";
 import { remarkDemoteH1 } from "@/lib/remark-demote-h1";
 import { slugify } from "@/lib/utils";
 import { defineCollection, defineConfig } from "@content-collections/core";
@@ -63,7 +63,8 @@ const posts = defineCollection({
   schema: (z) => ({
     title: z.string(),
     description: z.string(),
-    image: z.string(),
+    /** The cover image's file name. Leave it out to use the Post's Share Card. */
+    image: z.string().nullish(),
     author: z.string().default(AUTHOR.name),
     authorAvatar: z.string().default(AUTHOR.avatar),
     date: z.string(),
@@ -129,7 +130,9 @@ const posts = defineCollection({
       slug,
       /** The folder relative to `content/`, for resolving the Post's images. */
       documentDir,
-      image: resolveAssetUrl(document.image, documentDir),
+      image: postCover(document.image, slug, (image) =>
+        resolveAssetUrl(image, documentDir),
+      ),
       headings,
     };
   },
