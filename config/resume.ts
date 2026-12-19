@@ -17,6 +17,16 @@ export type SkillGroup = {
 
 export const EXPERIENCE: Experience[] = [
   {
+    company: "Kettlio",
+    role: "Founder & Solo Developer",
+    period: "2026 – Present",
+    highlights: [
+      "Building Kettlio, my own SaaS for gyms in Pakistan, covering members, fees, reminders and receipts; live in production and still in active development.",
+      "Own the product end to end as its solo developer: product design, architecture, development and deployment.",
+      "Built with Next.js, TypeScript, PostgreSQL, Prisma, NextAuth and TanStack Query, with Polar for subscription billing and web push notifications.",
+    ],
+  },
+  {
     company: "ExpertTutor",
     role: "Lead Software Engineer",
     period: "Dec 2025 – Present",
