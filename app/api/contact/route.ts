@@ -1,10 +1,10 @@
-import { NextResponse } from "next/server";
 import {
   buildAdminNotificationHtml,
   buildAdminNotificationText,
   buildSubmitterConfirmationHtml,
   buildSubmitterConfirmationText,
 } from "@/lib/contactEmailTemplates";
+import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
 function getResend() {
@@ -20,8 +20,7 @@ const resendFrom =
   process.env.RESEND_FROM ?? "Portfolio Contact <contact@bakar.info>";
 
 /** Inbox that receives contact form notifications (any valid email). */
-const contactInbox =
-  process.env.CONTACT_EMAIL ?? "contact@bakar.info";
+const contactInbox = process.env.CONTACT_EMAIL ?? "ironsamurai786@gmail.com";
 
 export async function POST(request: Request) {
   try {
