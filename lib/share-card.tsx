@@ -2,9 +2,10 @@
 // site is shared. One design for the whole site, rendered by the
 // `opengraph-image.tsx` / `twitter-image.tsx` files next to each route.
 
-import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { extname, join } from "node:path";
+import { ImageResponse } from "next/og";
+import sharp from "sharp";
 import { SITE } from "./metadata";
 
 export const SHARE_CARD_SIZE = { width: 1200, height: 630 };
@@ -208,4 +209,230 @@ export async function contentShareCard({
       </div>
     </div>,
   );
+}
+
+const SCREENSHOT_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp"]);
+
+/**
+ * An image from `content/` as a PNG data URL, given the `/content-assets/...`
+ * URL the site serves it at. Reads the source file, so it works before the
+ * build has mirrored assets into `public/`. The image is re-encoded as a
+ * modest PNG: the card renderer can't read some JPEGs (those with camera
+ * metadata) or WebP, and a smaller image renders faster. Returns null for
+ * anything else, such as a generated card's URL.
+ */
+export async function loadContentImage(url: string): Promise<string | null> {
+  const prefix = "/content-assets/";
+  if (!url.startsWith(prefix)) return null;
+  const path = decodeURIComponent(url.slice(prefix.length));
+  if (!SCREENSHOT_EXTENSIONS.has(extname(path).toLowerCase())) return null;
+  try {
+    const png = await sharp(join(process.cwd(), "content", ...path.split("/")))
+      .resize({ width: 1280, withoutEnlargement: true })
+      .png()
+      .toBuffer();
+    return `data:image/png;base64,${png.toString("base64")}`;
+  } catch {
+    return null;
+  }
+}
+
+const SCREENSHOT_FRAME = { width: 640, height: 430, bar: 36 };
+
+/**
+ * A card for a Post or Project that has its own image: the title, author and
+ * call-to-action on the left, and the image in a browser frame on the right.
+ */
+async function screenshotShareCard({
+  kind,
+  title,
+  detail,
+  cta,
+  screenshot,
+}: {
+  kind: string;
+  title: string;
+  detail?: string;
+  cta: string;
+  screenshot: string;
+}) {
+  const photo = await loadPhoto();
+  const frame = SCREENSHOT_FRAME;
+  return render(
+    <div
+      style={{
+        height: "100%",
+        width: "100%",
+        display: "flex",
+        position: "relative",
+        overflow: "hidden",
+        background: COLORS.background,
+        color: COLORS.text,
+        fontFamily: "Geist",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          width: 600,
+          padding: "60px 0 60px 64px",
+        }}
+      >
+        <span style={{ fontSize: 26, color: COLORS.muted }}>
+          itsbakar.vercel.app
+        </span>
+        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+          <span style={{ fontSize: 26, color: COLORS.muted }}>{kind}</span>
+          <div
+            style={{
+              fontSize: title.length > 34 ? 46 : 56,
+              fontWeight: 700,
+              lineHeight: 1.1,
+              letterSpacing: "-0.02em",
+            }}
+          >
+            {title}
+          </div>
+          {detail ? (
+            <div style={{ fontSize: 24, color: COLORS.subtle }}>{detail}</div>
+          ) : null}
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+          <div
+            style={{
+              display: "flex",
+              alignSelf: "flex-start",
+              padding: "14px 28px",
+              borderRadius: 9999,
+              background: COLORS.text,
+              color: "#18181b",
+              fontSize: 28,
+              fontWeight: 700,
+            }}
+          >
+            {cta} →
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={photo}
+              alt=""
+              width={48}
+              height={48}
+              style={{ borderRadius: 9999 }}
+            />
+            <span style={{ fontSize: 22, color: COLORS.muted }}>
+              {SITE.name} · {SITE.headline}
+            </span>
+          </div>
+        </div>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: 640,
+          top: 100,
+          width: frame.width,
+          height: frame.height,
+          display: "flex",
+          flexDirection: "column",
+          borderRadius: 18,
+          border: "2px solid #3f3f46",
+          background: "#0f0f12",
+          overflow: "hidden",
+          boxShadow: "0 30px 60px rgba(0,0,0,0.5)",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            height: frame.bar,
+            padding: "0 16px",
+            background: "#27272a",
+          }}
+        >
+          {["#ef4444", "#eab308", "#22c55e"].map((color) => (
+            <div
+              key={color}
+              style={{
+                width: 12,
+                height: 12,
+                borderRadius: 9999,
+                background: color,
+              }}
+            />
+          ))}
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={screenshot}
+          alt=""
+          width={frame.width}
+          height={frame.height - frame.bar}
+          style={{ objectFit: "cover", objectPosition: "top" }}
+        />
+      </div>
+    </div>,
+  );
+}
+
+/** At most this many items in a card's detail line, so it stays on one line. */
+function listDetail(items: string[], max: number): string {
+  return items.slice(0, max).join("  ·  ");
+}
+
+/** A Project's Share Card: with its screenshot if it has one. */
+export async function projectShareCard(project: {
+  title: string;
+  stack: string[];
+  image: string;
+  hasCaseStudy: boolean;
+}) {
+  const kind = project.hasCaseStudy ? "Case Study" : "Project";
+  const cta = project.hasCaseStudy ? "Read the case study" : "View the project";
+  const screenshot = await loadContentImage(project.image);
+  if (screenshot) {
+    return screenshotShareCard({
+      kind,
+      title: project.title,
+      detail: listDetail(project.stack, 3),
+      cta,
+      screenshot,
+    });
+  }
+  return contentShareCard({
+    kind,
+    title: project.title,
+    detail: project.stack.join("  ·  "),
+    cta,
+  });
+}
+
+/** A Post's Share Card: with its cover image if it has one. */
+export async function postShareCard(post: {
+  title: string;
+  category: string;
+  tags: string[];
+  image: string;
+}) {
+  const screenshot = await loadContentImage(post.image);
+  if (screenshot) {
+    return screenshotShareCard({
+      kind: post.category,
+      title: post.title,
+      detail: listDetail(post.tags, 3),
+      cta: "Read the post",
+      screenshot,
+    });
+  }
+  return contentShareCard({
+    kind: post.category,
+    title: post.title,
+    detail: listDetail(post.tags, 4),
+    cta: "Read the post",
+  });
 }
