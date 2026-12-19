@@ -80,6 +80,7 @@ export const SKILLS: SkillGroup[] = [
       "TypeScript",
       "JavaScript",
       "Tailwind CSS",
+      "TanStack Query",
     ],
   },
   {
@@ -97,6 +98,8 @@ export const SKILLS: SkillGroup[] = [
       "PostgreSQL",
       "Redis",
       "Prisma",
+      "NextAuth",
+      "Polar",
     ],
   },
   {
@@ -106,6 +109,7 @@ export const SKILLS: SkillGroup[] = [
       "Docker",
       "SST",
       "Pulumi",
+      "Vercel",
       "CI/CD",
     ],
   },
