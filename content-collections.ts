@@ -1,4 +1,4 @@
-import { posix } from "node:path";
+import { join, posix } from "node:path";
 import AUTHOR from "@/config/seo/author";
 import { remarkContentAssets, resolveAssetUrl } from "@/lib/content-assets.mjs";
 import { hasCaseStudy, postCover, projectCover } from "@/lib/content-rules";
@@ -8,6 +8,7 @@ import { defineCollection, defineConfig } from "@content-collections/core";
 import { compileMDX } from "@content-collections/mdx";
 import { transformMDX } from "@fumadocs/content-collections/configuration";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
+import sharp from "sharp";
 import { rehypeParseCodeBlocks } from "./shiki-rehype.mjs";
 
 type ContentMeta = {
@@ -179,11 +180,32 @@ const projects = defineCollection({
       image: projectCover(document.image, slug, (image) =>
         resolveAssetUrl(image, documentDir),
       ),
+      imageSize: await projectImageSize(document.image, documentDir),
       mdx,
       hasCaseStudy: hasCaseStudy(document),
     };
   },
 });
+
+/**
+ * A Project image's real size, so pages can reserve the right space for it.
+ * A Project without its own image shows a generated card, 1200 × 630.
+ */
+async function projectImageSize(
+  image: string | null | undefined,
+  documentDir: string,
+): Promise<{ width: number; height: number }> {
+  const card = { width: 1200, height: 630 };
+  if (!image?.trim()) return card;
+  try {
+    const { width, height } = await sharp(
+      join("content", documentDir, image.trim()),
+    ).metadata();
+    return width && height ? { width, height } : card;
+  } catch {
+    return card;
+  }
+}
 
 export default defineConfig({
   collections: [posts, projects],

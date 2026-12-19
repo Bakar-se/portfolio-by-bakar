@@ -75,68 +75,73 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <Fragment>
       <Header />
-      <Heading variant="default">
-        <MotionEffect
-          fade
-          blur="10px"
-          transition={{ duration: 0.5, ease: "easeInOut" }}
-          inView
-        >
-          {project.draft && (
-            <div className="mt-6 flex justify-center">
-              <DraftBadge />
-            </div>
-          )}
-          <MainTitle
-            title={project.title}
-            description={describeProject(project)}
-            className="mx-auto mt-6 mb-4 max-w-3xl px-4 sm:px-6 lg:px-8"
-          />
-          <Stack stack={project.stack} className="mx-auto mb-14 px-4" />
-        </MotionEffect>
-      </Heading>
-      <div className="border-border bg-background relative min-h-[50vh] max-w-full border-t">
-        <div className="relative mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-          <BrowserWrapper>
-            <Image
-              className="mx-auto max-w-full"
-              src={project.image}
-              alt={`Screenshot of ${project.title}`}
-              width={1024}
-              height={600}
-              priority
-              sizes="(max-width: 768px) 100vw, 768px"
-            />
-          </BrowserWrapper>
-          <LinkButtons
-            projectTitle={project.title}
-            githubUrl={project.githubUrl}
-            liveDemoUrl={project.webUrl ?? project.youtubeUrl}
-          />
-
-          {project.hasCaseStudy && (
-            <article className="prose dark:prose-invert mx-auto mt-10">
-              <MDXContent code={project.mdx} components={getMDXComponents()} />
-            </article>
-          )}
-
-          {posts.length > 0 && (
-            <section className="mt-16" aria-labelledby="related-posts">
-              <h2
-                id="related-posts"
-                className="text-accent-foreground mb-6 text-2xl font-bold tracking-tight"
-              >
-                Posts about {project.title}
-              </h2>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {posts.map((post) => (
-                  <SingleBlogPost key={post.slug} post={post} />
-                ))}
+      <main>
+        <Heading variant="default">
+          <MotionEffect
+            fade
+            blur="10px"
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+            inView
+          >
+            {project.draft && (
+              <div className="mt-6 flex justify-center">
+                <DraftBadge />
               </div>
-            </section>
-          )}
+            )}
+            <MainTitle
+              title={project.title}
+              description={describeProject(project)}
+              className="mx-auto mt-6 mb-4 max-w-3xl px-4 sm:px-6 lg:px-8"
+            />
+            <Stack stack={project.stack} className="mx-auto mb-14 px-4" />
+          </MotionEffect>
+        </Heading>
+        <div className="border-border bg-background relative min-h-[50vh] max-w-full border-t">
+          <div className="relative mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
+            <BrowserWrapper>
+              <Image
+                className="mx-auto h-auto max-w-full"
+                src={project.image}
+                alt={`Screenshot of ${project.title}`}
+                width={project.imageSize.width}
+                height={project.imageSize.height}
+                priority
+                sizes="(max-width: 768px) 100vw, 768px"
+              />
+            </BrowserWrapper>
+            <LinkButtons
+              projectTitle={project.title}
+              githubUrl={project.githubUrl}
+              liveDemoUrl={project.webUrl ?? project.youtubeUrl}
+            />
+
+            {project.hasCaseStudy && (
+              <article className="prose dark:prose-invert mx-auto mt-10">
+                <MDXContent
+                  code={project.mdx}
+                  components={getMDXComponents()}
+                />
+              </article>
+            )}
+
+            {posts.length > 0 && (
+              <section className="mt-16" aria-labelledby="related-posts">
+                <h2
+                  id="related-posts"
+                  className="text-accent-foreground mb-6 text-2xl font-bold tracking-tight"
+                >
+                  Posts about {project.title}
+                </h2>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {posts.map((post) => (
+                    <SingleBlogPost key={post.slug} post={post} />
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
         </div>
-      </div>
+      </main>
       <Footer />
       <ScrollToTopButton />
     </Fragment>

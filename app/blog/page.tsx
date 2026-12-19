@@ -6,8 +6,8 @@ import Heading from "@/components/heading/main";
 import { MotionEffect } from "@/components/ui/animations/motion-effect";
 import MainTitle from "@/components/ui/main-title";
 import ScrollToTopButton from "@/components/ui/scroll-to-top-button";
-import { getPageHead, pageMetadata } from "@/lib/metadata";
 import { getPosts } from "@/lib/content";
+import { getPageHead, pageMetadata } from "@/lib/metadata";
 import { Metadata } from "next";
 import { Fragment, Suspense } from "react";
 
@@ -22,40 +22,42 @@ export default async function BlogPage() {
   return (
     <Fragment>
       <Header />
-      <Heading variant="default">
-        <MotionEffect
-          fade
-          blur="10px"
-          transition={{
-            duration: 0.5,
-            ease: "easeInOut",
-          }}
-          inView
-        >
-          <MainTitle
-            title={page.page}
-            description={page.description}
-            className="mx-auto mt-6 mb-4 max-w-3xl px-4 sm:px-6 lg:px-8"
-          />
-        </MotionEffect>
-      </Heading>
-      <div className="border-border bg-background relative min-h-[50vh] max-w-full border-t">
-        <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 px-3 py-10 md:grid-cols-3 lg:px-4 xl:px-0">
-          {posts?.map((post, index) => (
-            <MotionEffect
-              key={post.slug}
-              fade
-              zoom
-              inView
-              delay={0.1 + index * 0.1}
-            >
-              <Suspense fallback={<SingleBlogPostLoading />}>
-                <SingleBlogPost post={post} />
-              </Suspense>
-            </MotionEffect>
-          ))}
+      <main>
+        <Heading variant="default">
+          <MotionEffect
+            fade
+            blur="10px"
+            transition={{
+              duration: 0.5,
+              ease: "easeInOut",
+            }}
+            inView
+          >
+            <MainTitle
+              title={page.page}
+              description={page.description}
+              className="mx-auto mt-6 mb-4 max-w-3xl px-4 sm:px-6 lg:px-8"
+            />
+          </MotionEffect>
+        </Heading>
+        <div className="border-border bg-background relative min-h-[50vh] max-w-full border-t">
+          <div className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 px-3 py-10 md:grid-cols-3 lg:px-4 xl:px-0">
+            {posts?.map((post, index) => (
+              <MotionEffect
+                key={post.slug}
+                fade
+                zoom
+                inView
+                delay={0.1 + index * 0.1}
+              >
+                <Suspense fallback={<SingleBlogPostLoading />}>
+                  <SingleBlogPost post={post} />
+                </Suspense>
+              </MotionEffect>
+            ))}
+          </div>
         </div>
-      </div>
+      </main>
       <Footer />
       <ScrollToTopButton />
     </Fragment>

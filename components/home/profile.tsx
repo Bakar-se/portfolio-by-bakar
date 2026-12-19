@@ -1,7 +1,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
-import { type Variants } from "motion/react";
 import { UserIcon } from "lucide-react";
+import { type Variants } from "motion/react";
 import { FC, memo } from "react";
 import {
   FaAws as AwsLogo,
@@ -18,11 +18,11 @@ import {
   SiNestjs as NestJsLogo,
   SiPostgresql as PostgresLogo,
 } from "react-icons/si";
+import { WordRotate } from "../magicui/word-rotate";
 import { InfiniteSlider } from "../ui/animations/infinite-slider";
 import { MotionEffect } from "../ui/animations/motion-effect";
 import { ProgressiveBlur } from "../ui/animations/progressive-blur";
 import WordReveal from "../ui/animations/word-reveal";
-import { WordRotate } from "../magicui/word-rotate";
 
 interface ProfileProps {
   className?: string;
@@ -108,9 +108,13 @@ const Profile: FC<ProfileProps> = memo(({ className }) => {
       >
         <div className="space-y-2">
           <WordRotate
-      className="text-foreground text-xl font-semibold"
-      words={["Lead Software Engineer", "Full-Stack Engineer", "AI Engineer"]}
-    />
+            className="text-foreground text-xl font-semibold"
+            words={[
+              "Lead Software Engineer",
+              "Full-Stack Engineer",
+              "AI Engineer",
+            ]}
+          />
         </div>
       </MotionEffect>
       <MotionEffect
@@ -133,7 +137,10 @@ const Profile: FC<ProfileProps> = memo(({ className }) => {
                 key={tech.name}
                 className="inline-flex items-center gap-2 transition-all duration-300"
               >
-                <tech.icon className={cn("text-muted-foreground size-6")} />
+                <tech.icon
+                  aria-hidden="true"
+                  className={cn("text-muted-foreground size-6")}
+                />
                 <span className="text-foreground/80 text-xl font-semibold">
                   {tech.name}
                 </span>

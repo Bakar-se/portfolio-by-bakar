@@ -25,50 +25,52 @@ export default async function ContactPage() {
   return (
     <div>
       <Header />
-      <Heading variant="default">
-        <MotionEffect
-          fade
-          blur="10px"
-          transition={{
-            duration: 0.5,
-            ease: "easeInOut",
-          }}
-          inView
-        >
-          <MainTitle
-            title={page.page}
-            description={page.description}
-            className="mx-auto mt-6 mb-14 max-w-3xl px-4 sm:px-6 lg:px-8"
-          />
-        </MotionEffect>
-      </Heading>
-      <div className="border-border bg-background relative min-h-[50vh] max-w-full border-t">
-        <div className="relative mx-auto -mt-12 mb-6 max-w-3xl px-4 sm:mb-10 sm:px-6 lg:px-8">
-          <FadeUp delay={0.5} duration={0.3}>
-            <div className="mb-6">
-              <BookCall />
-            </div>
-          </FadeUp>
-          <FadeUp delay={0.6} duration={0.3}>
-            <Card>
-              <div className="mx-auto w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-                <MotionEffect
-                  fade
-                  blur="10px"
-                  delay={0.7}
-                  transition={{
-                    duration: 0.5,
-                    ease: "easeInOut",
-                  }}
-                  inView
-                >
-                  <ContactForm />
-                </MotionEffect>
+      <main>
+        <Heading variant="default">
+          <MotionEffect
+            fade
+            blur="10px"
+            transition={{
+              duration: 0.5,
+              ease: "easeInOut",
+            }}
+            inView
+          >
+            <MainTitle
+              title={page.page}
+              description={page.description}
+              className="mx-auto mt-6 mb-14 max-w-3xl px-4 sm:px-6 lg:px-8"
+            />
+          </MotionEffect>
+        </Heading>
+        <div className="border-border bg-background relative min-h-[50vh] max-w-full border-t">
+          <div className="relative mx-auto -mt-12 mb-6 max-w-3xl px-4 sm:mb-10 sm:px-6 lg:px-8">
+            <FadeUp delay={0.5} duration={0.3}>
+              <div className="mb-6">
+                <BookCall />
               </div>
-            </Card>
-          </FadeUp>
+            </FadeUp>
+            <FadeUp delay={0.6} duration={0.3}>
+              <Card>
+                <div className="mx-auto w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+                  <MotionEffect
+                    fade
+                    blur="10px"
+                    delay={0.7}
+                    transition={{
+                      duration: 0.5,
+                      ease: "easeInOut",
+                    }}
+                    inView
+                  >
+                    <ContactForm />
+                  </MotionEffect>
+                </div>
+              </Card>
+            </FadeUp>
+          </div>
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );
