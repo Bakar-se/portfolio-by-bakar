@@ -3,8 +3,8 @@ import { truncateDescription } from "@/lib/seo";
 import { NavigationLink } from "@/types";
 import {
   UserIcon as AboutMeIcon,
-  CalendarDaysIcon as BookCallIcon,
   RssIcon as BlogIcon,
+  CalendarDaysIcon as BookCallIcon,
   UserPenIcon as ContactIcon,
   HomeIcon,
   MailIcon,
@@ -35,6 +35,12 @@ const navigationLinks: NavigationLink[] = [
         label: "Resume",
         description: truncateDescription("View my resume", 30),
         icon: ResumeIcon,
+      },
+      {
+        href: "/shoutouts",
+        label: "Shoutouts",
+        description: truncateDescription("What people say", 30),
+        icon: ShoutoutIcon,
       },
       {
         href: "/contact",

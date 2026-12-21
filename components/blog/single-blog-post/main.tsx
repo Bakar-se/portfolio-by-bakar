@@ -42,6 +42,7 @@ const SingleBlogPost: FC<Props> = ({ post, className }) => {
           alt={title}
           width={2400}
           height={1260}
+          sizes="(max-width: 768px) 100vw, 400px"
           decoding="async"
           className="blur-0 object-cover transition-transform duration-300 hover:scale-105"
           src={image}

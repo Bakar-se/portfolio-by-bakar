@@ -1,8 +1,13 @@
-import TailwindIndicator from "@/components/ui/tailwind-indicator";
 import { JsonLd } from "@/components/json-ld";
+import TailwindIndicator from "@/components/ui/tailwind-indicator";
 import { AUTHOR } from "@/config/seo";
 import { personJsonLd } from "@/lib/json-ld";
-import { getPageHead, SITE, TITLE_TEMPLATE } from "@/lib/metadata";
+import {
+  FEED_ALTERNATES,
+  getPageHead,
+  SITE,
+  TITLE_TEMPLATE,
+} from "@/lib/metadata";
 import { cn, getBaseUrl } from "@/lib/utils";
 import "@/styles/tailwind.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
@@ -57,15 +62,10 @@ export const metadata: Metadata = {
   creator: AUTHOR.name,
   publisher: AUTHOR.name,
 
-  // URL configurations for canonical links and RSS feed
+  // Each page sets its own canonical URL (the home page's is in app/page.tsx),
+  // so pages without one, like the 404 page, don't claim to be the home page.
   metadataBase: new URL(getBaseUrl()),
-  alternates: {
-    canonical: getBaseUrl(),
-    types: {
-      "application/rss+xml": `${getBaseUrl("/rss.xml")}`,
-      "application/atom+xml": `${getBaseUrl("/feed.xml")}`,
-    },
-  },
+  alternates: { types: FEED_ALTERNATES },
 
   // Apple web app configuration for iOS devices
   appleWebApp: {
@@ -74,18 +74,14 @@ export const metadata: Metadata = {
     capable: true,
   },
 
-  // Search engine crawling configuration
-  robots: {
-    index: true,
-    follow: true,
-  },
+  // No site-wide robots tag: pages are indexed by default, and an explicit
+  // "index, follow" here would contradict Next.js's own noindex on 404 pages.
 
   // Share Card for the home page. Its image comes from app/opengraph-image.tsx;
   // other pages set their own title, description and URL (see lib/metadata.ts).
   openGraph: {
     type: "website",
     locale: "en",
-    url: getBaseUrl(),
     title: page.title,
     description: page.description,
     siteName: SITE.name,
@@ -123,17 +119,17 @@ export default function RootLayout({
         <JsonLd data={personJsonLd()} />
         <NuqsAdapter>
           <ThemeProvider
-              attribute="class"
-              defaultTheme="light"
-              enableSystem={false}
-              disableTransitionOnChange
-            >
-              {children}
-              {/* Vercel Analytics for tracking */}
-              <Analytics />
-              {/* Tailwind CSS breakpoint indicator (development only) */}
-              <TailwindIndicator />
-            </ThemeProvider>
+            attribute="class"
+            defaultTheme="light"
+            enableSystem={false}
+            disableTransitionOnChange
+          >
+            {children}
+            {/* Vercel Analytics for tracking */}
+            <Analytics />
+            {/* Tailwind CSS breakpoint indicator (development only) */}
+            <TailwindIndicator />
+          </ThemeProvider>
         </NuqsAdapter>
         {/* Toast notifications provider */}
         <Toaster />

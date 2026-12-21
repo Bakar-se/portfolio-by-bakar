@@ -46,7 +46,12 @@ const TweetPage = async ({ id }: { id: string }) => {
 const PAGE = "Shoutouts";
 const page = getPageHead(PAGE);
 
-export const metadata: Metadata = pageMetadata(PAGE);
+// Kept out of search results (and the sitemap) until the embedded tweets load
+// again: they currently all render as "Tweet not found".
+export const metadata: Metadata = {
+  ...pageMetadata(PAGE),
+  robots: { index: false, follow: true },
+};
 
 // Predefined tweet IDs for better maintainability
 const TWEET_IDS = [

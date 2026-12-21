@@ -3,7 +3,7 @@ import type { HeadType } from "@/types";
 /**
  * Title and description for each top-level page. Each title is the page's full
  * title in search results and Share Cards, used as-is: aim for 50–60
- * characters, and keep descriptions under about 125.
+ * characters, and keep descriptions under about 155.
  */
 const HEAD: HeadType[] = [
   {
@@ -17,7 +17,7 @@ const HEAD: HeadType[] = [
     page: "About",
     title: "About Muhammad Abu Bakar, Full-Stack Software Engineer",
     description:
-      "Who I am, where I've worked over almost 5 years as a software engineer, and the tools I build with.",
+      "Almost 5 years as a full-stack software engineer building SaaS and AI products: where I've worked, and the tools I build with.",
     slug: "/about",
   },
   {
@@ -30,7 +30,8 @@ const HEAD: HeadType[] = [
   {
     page: "Projects",
     title: "Projects by Muhammad Abu Bakar: SaaS, POS and AI Products",
-    description: "Things I've built, and the stack behind each one.",
+    description:
+      "SaaS, POS and AI products I've built as a full-stack engineer, from Next.js and NestJS apps to LangGraph agents, with the stack behind each.",
     slug: "/projects",
   },
   {

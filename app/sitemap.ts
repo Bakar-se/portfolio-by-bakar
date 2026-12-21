@@ -7,9 +7,15 @@ import type { MetadataRoute } from "next";
 // when it is accurate, so static pages leave it out rather than claiming to
 // change on every build.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["/", "/about", "/projects", "/blog", "/contact"].map(
-    (path) => ({ url: getBaseUrl(path) }),
-  );
+  const staticPages = [
+    "/",
+    "/about",
+    "/projects",
+    "/blog",
+    // "/shoutouts" is left out until its embedded tweets load again: they
+    // currently all render as "Tweet not found".
+    "/contact",
+  ].map((path) => ({ url: getBaseUrl(path) }));
 
   const posts = getPosts()
     .filter(isSearchIndexed)

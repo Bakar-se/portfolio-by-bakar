@@ -1,12 +1,14 @@
 import Footer from "@/components/footer/main";
 import Header from "@/components/header/main";
 import Heading from "@/components/heading/main";
+import { JsonLd } from "@/components/json-ld";
 import { FadeUp } from "@/components/ui/animations/fade-up";
 import { MotionEffect } from "@/components/ui/animations/motion-effect";
 import { Button } from "@/components/ui/button";
 import Card from "@/components/ui/card";
 import MainTitle from "@/components/ui/main-title";
 import { EXPERIENCE, SKILLS } from "@/config/resume";
+import { profilePageJsonLd } from "@/lib/json-ld";
 import { getPageHead, pageMetadata } from "@/lib/metadata";
 import {
   ArrowUpRightIcon,
@@ -25,6 +27,7 @@ export const metadata: Metadata = pageMetadata(PAGE);
 export default async function AboutPage() {
   return (
     <div>
+      <JsonLd data={profilePageJsonLd()} />
       <Header />
       <main>
         <Heading variant="default">
@@ -51,13 +54,12 @@ export default async function AboutPage() {
               <Card className="mb-6 overflow-hidden">
                 <div className="shrink-0">
                   <Image
-                    title="Cover Image"
-                    alt="Cover Image"
+                    alt="Muhammad Abu Bakar"
                     src="/images/cover-photo.jpg"
-                    layout="responsive"
                     width={1200}
                     height={630}
-                    quality={100}
+                    sizes="(max-width: 768px) 100vw, 768px"
+                    quality={90}
                     className="h-128 w-full object-cover"
                     priority
                   />
@@ -106,11 +108,11 @@ export default async function AboutPage() {
                             className="text-primary mt-1 size-5 flex-none"
                           />
                           <span>
-                            He is based in the{" "}
+                            He is based in{" "}
                             <strong className="font-semibold">
-                              Gujrat, Pakistan
+                              Lahore, Pakistan
                             </strong>
-                            .
+                            , and is originally from Gujrat.
                           </span>
                         </li>
                         <li className="flex gap-x-3">
