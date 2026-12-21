@@ -3,16 +3,23 @@ import Header from "@/components/header/main";
 import Heading from "@/components/heading/main";
 import Intro from "@/components/home/intro";
 import Profile from "@/components/home/profile";
+import { JsonLd } from "@/components/json-ld";
 import ProjectItem from "@/components/project/main";
 import ScrollToTopButton from "@/components/ui/scroll-to-top-button";
 import { getFeaturedProjects } from "@/lib/content";
+import { websiteJsonLd } from "@/lib/json-ld";
+import { homeMetadata } from "@/lib/metadata";
+import { Metadata } from "next";
 import { Fragment } from "react";
+
+export const metadata: Metadata = homeMetadata();
 
 export default async function HomePage() {
   const projects = getFeaturedProjects();
 
   return (
     <Fragment>
+      <JsonLd data={websiteJsonLd()} />
       <Header />
       <main>
         <Heading variant="home">

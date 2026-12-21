@@ -2,6 +2,7 @@ import SingleBlogPost from "@/components/blog/single-blog-post/main";
 import Footer from "@/components/footer/main";
 import Header from "@/components/header/main";
 import Heading from "@/components/heading/main";
+import { JsonLd } from "@/components/json-ld";
 import BrowserWrapper from "@/components/project/browser";
 import LinkButtons from "@/components/project/link-buttons";
 import Stack from "@/components/project/stack";
@@ -12,17 +13,22 @@ import ScrollToTopButton from "@/components/ui/scroll-to-top-button";
 import AUTHOR from "@/config/seo/author";
 import {
   describeProject,
+  getFeaturedProjects,
   getPostsAbout,
   getProject,
+  getProjectHref,
   getProjects,
+  type Project,
 } from "@/lib/content";
-import { isSearchIndexed } from "@/lib/content-rules";
+import { isSearchIndexed, projectImageAlt } from "@/lib/content-rules";
+import { projectJsonLd } from "@/lib/json-ld";
 import { projectPageTitle, SITE } from "@/lib/metadata";
 import { getBaseUrl } from "@/lib/utils";
 import { getMDXComponents } from "@/mdx-components";
 import { MDXContent } from "@content-collections/mdx/react";
 import { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
 
@@ -43,8 +49,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const url = getBaseUrl(`/projects/${project.slug}`);
   const description = describeProject(project);
+  // The full title, so a short name like "Kettlio" still says what it is
+  // when shared. The Share Card image comes from opengraph-image.tsx.
+  const title = projectPageTitle(project);
   return {
-    title: { absolute: projectPageTitle(project) },
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
     robots: { index: isSearchIndexed(project), follow: true },
@@ -53,17 +62,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "en",
       siteName: SITE.name,
       url,
-      title: project.title,
+      title,
       description,
     },
     twitter: {
       card: "summary_large_image",
       site: AUTHOR.twitterAddress,
       creator: AUTHOR.twitterAddress,
-      title: project.title,
+      title,
       description,
     },
   };
+}
+
+/** Up to three other Featured Projects that are in search, to read next. */
+function moreProjects(current: Project): Project[] {
+  return getFeaturedProjects()
+    .filter((project) => project.slug !== current.slug)
+    .filter(isSearchIndexed)
+    .slice(0, 3);
 }
 
 /** The Project Page: every Project has one, with its Case Study if written. */
@@ -73,9 +90,18 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
 
   const posts = getPostsAbout(project);
+  const others = moreProjects(project);
 
   return (
     <Fragment>
+      {isSearchIndexed(project) && (
+        <JsonLd
+          data={projectJsonLd({
+            ...project,
+            description: describeProject(project),
+          })}
+        />
+      )}
       <Header />
       <main>
         <Heading variant="default">
@@ -104,7 +130,7 @@ export default async function ProjectPage({ params }: Props) {
               <Image
                 className="mx-auto h-auto max-w-full"
                 src={project.image}
-                alt={`Screenshot of ${project.title}`}
+                alt={projectImageAlt(project)}
                 width={project.imageSize.width}
                 height={project.imageSize.height}
                 priority
@@ -141,6 +167,50 @@ export default async function ProjectPage({ params }: Props) {
                 </div>
               </section>
             )}
+
+            {others.length > 0 && (
+              <section className="mt-16" aria-labelledby="more-projects">
+                <h2
+                  id="more-projects"
+                  className="text-accent-foreground mb-6 text-2xl font-bold tracking-tight"
+                >
+                  More projects
+                </h2>
+                <ul className="space-y-4">
+                  {others.map((other) => (
+                    <li key={other.slug}>
+                      <Link
+                        href={getProjectHref(other)}
+                        className="text-accent-foreground font-semibold underline underline-offset-4"
+                      >
+                        {other.title}
+                      </Link>
+                      <p className="text-foreground mt-1">
+                        {describeProject(other)}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            <p className="text-muted-foreground mt-12 text-sm">
+              Built by {SITE.name}, a {SITE.headline.toLowerCase()}.{" "}
+              <Link
+                href="/about"
+                className="text-accent-foreground font-medium underline underline-offset-4"
+              >
+                More about me
+              </Link>{" "}
+              or{" "}
+              <Link
+                href="/projects"
+                className="text-accent-foreground font-medium underline underline-offset-4"
+              >
+                see all projects
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </main>

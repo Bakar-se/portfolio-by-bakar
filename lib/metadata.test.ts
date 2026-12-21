@@ -11,12 +11,14 @@ describe("pageMetadata", () => {
     expect(metadata.openGraph).toMatchObject({
       url: "https://itsbakar.vercel.app/projects",
       title: "Projects by Muhammad Abu Bakar: SaaS, POS and AI Products",
-      description: "Things I've built, and the stack behind each one.",
+      description:
+        "SaaS, POS and AI products I've built as a full-stack engineer, from Next.js and NestJS apps to LangGraph agents, with the stack behind each.",
     });
     expect(metadata.twitter).toMatchObject({
       card: "summary_large_image",
       title: "Projects by Muhammad Abu Bakar: SaaS, POS and AI Products",
-      description: "Things I've built, and the stack behind each one.",
+      description:
+        "SaaS, POS and AI products I've built as a full-stack engineer, from Next.js and NestJS apps to LangGraph agents, with the stack behind each.",
     });
   });
 

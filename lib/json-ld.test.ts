@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { blogPostingJsonLd, personJsonLd } from "./json-ld";
+import {
+  blogPostingJsonLd,
+  personId,
+  personJsonLd,
+  profilePageJsonLd,
+  projectJsonLd,
+  websiteJsonLd,
+} from "./json-ld";
 
 const post = {
   title: "Hello",
@@ -23,12 +30,24 @@ describe("blogPostingJsonLd", () => {
       keywords: "Next.js, React",
     });
   });
+
+  it("points its author and publisher at the site's Person", () => {
+    const posting = blogPostingJsonLd(post, "hello");
+    expect(posting.author).toMatchObject({ "@id": personId() });
+    expect(posting.publisher).toMatchObject({ "@id": personId() });
+  });
+
+  it("names a guest author without claiming they are the site owner", () => {
+    const posting = blogPostingJsonLd({ ...post, author: "Guest" }, "hello");
+    expect(posting.author).toEqual({ "@type": "Person", name: "Guest" });
+  });
 });
 
 describe("personJsonLd", () => {
   it("links every profile and keeps the email so people can reach out", () => {
     const person = personJsonLd();
-    expect(person.jobTitle).toBe("Software Engineer");
+    expect(person["@id"]).toBe("https://itsbakar.vercel.app/#person");
+    expect(person.jobTitle).toBe("Full-Stack Software Engineer");
     expect(person.email).toBe("ironsamurai786@gmail.com");
     expect(person.sameAs).toEqual(
       expect.arrayContaining([
@@ -36,6 +55,47 @@ describe("personJsonLd", () => {
         "https://www.linkedin.com/in/its-bakar/",
         "https://x.com/its_bakar",
       ]),
+    );
+  });
+});
+
+describe("websiteJsonLd and profilePageJsonLd", () => {
+  it("refer to the Person rather than repeating it", () => {
+    expect(websiteJsonLd().publisher).toEqual({ "@id": personId() });
+    expect(profilePageJsonLd()).toMatchObject({
+      "@type": "ProfilePage",
+      url: "https://itsbakar.vercel.app/about",
+      mainEntity: { "@id": personId() },
+    });
+  });
+});
+
+describe("projectJsonLd", () => {
+  const project = {
+    slug: "kettlio",
+    title: "Kettlio",
+    description: "A gym SaaS.",
+    image: "/projects/kettlio/cover",
+    date: "2026-12-19",
+    stack: ["Next.js", "Prisma"],
+    webUrl: "https://www.kettlio.com",
+  };
+
+  it("describes a Project as a CreativeWork made by the Person", () => {
+    expect(projectJsonLd(project)).toMatchObject({
+      "@type": "CreativeWork",
+      url: "https://itsbakar.vercel.app/projects/kettlio",
+      image: "https://itsbakar.vercel.app/projects/kettlio/cover",
+      dateModified: "2026-12-19",
+      keywords: "Next.js, Prisma",
+      creator: { "@id": personId() },
+      sameAs: "https://www.kettlio.com",
+    });
+  });
+
+  it("leaves out sameAs when the Project has no live site", () => {
+    expect(projectJsonLd({ ...project, webUrl: null })).not.toHaveProperty(
+      "sameAs",
     );
   });
 });

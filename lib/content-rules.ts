@@ -80,3 +80,19 @@ export function projectCover(
 ): string {
   return coverOr(image, `/projects/${slug}/cover`, resolve);
 }
+
+/**
+ * The alt text for a Project's image: its own `imageAlt` if it has one,
+ * otherwise a plain account of what is shown, a screenshot or the generated
+ * card.
+ */
+export function projectImageAlt(project: {
+  title: string;
+  imageAlt?: string | null;
+  hasScreenshot: boolean;
+}): string {
+  if (project.imageAlt?.trim()) return project.imageAlt.trim();
+  return project.hasScreenshot
+    ? `Screenshot of ${project.title}`
+    : `${project.title} project card listing its stack`;
+}

@@ -6,7 +6,7 @@ import {
 } from "@/lib/share-card";
 import { notFound } from "next/navigation";
 
-export const alt = "Case Study";
+export const alt = "Project by Muhammad Abu Bakar";
 export const size = SHARE_CARD_SIZE;
 export const contentType = SHARE_CARD_CONTENT_TYPE;
 

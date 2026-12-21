@@ -1,6 +1,7 @@
 import Card from "@/components/ui/card";
 import DraftBadge from "@/components/ui/draft-badge";
 import { getProjectHref, type Project } from "@/lib/content";
+import { projectImageAlt } from "@/lib/content-rules";
 import Image from "next/image";
 import Link from "next/link";
 import { FC } from "react";
@@ -26,7 +27,7 @@ const ProjectImage: FC<{ project: Project }> = ({ project }) => (
   <Image
     className="z-1 mx-auto block h-auto max-w-full grayscale group-hover:grayscale-0"
     src={project.image}
-    alt={`Screenshot of ${project.title}`}
+    alt={projectImageAlt(project)}
     width={project.imageSize.width}
     height={project.imageSize.height}
     quality={85}

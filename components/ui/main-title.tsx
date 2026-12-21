@@ -19,7 +19,7 @@ const MainTitle: FC<Props> = ({ title, description, className = "" }) => {
         {title}
       </h1>
       {description && (
-        <h2 className="text-foreground mb-2 text-lg">{description}</h2>
+        <p className="text-foreground mb-2 text-lg">{description}</p>
       )}
     </div>
   );

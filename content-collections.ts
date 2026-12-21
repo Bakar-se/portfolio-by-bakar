@@ -159,6 +159,8 @@ const projects = defineCollection({
     updated: z.string().optional(),
     /** A screenshot's file name. Leave it out to show a generated card. */
     image: z.string().nullish(),
+    /** What the screenshot shows, for screen readers and image search. Optional. */
+    imageAlt: z.string().nullish(),
     featured: z.boolean(),
     draft: z.boolean().default(false),
     /** Keep this Project Page out of search results, while it stays on the site. */
@@ -187,6 +189,8 @@ const projects = defineCollection({
         resolveAssetUrl(image, documentDir),
       ),
       imageSize: await projectImageSize(document.image, documentDir),
+      /** Whether the Project has its own screenshot, not a generated card. */
+      hasScreenshot: Boolean(document.image?.trim()),
       mdx,
       hasCaseStudy: hasCaseStudy(document),
     };

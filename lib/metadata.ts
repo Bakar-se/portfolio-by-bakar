@@ -8,8 +8,34 @@ import { getBaseUrl } from "./utils";
 export const SITE = {
   name: AUTHOR.name,
   shortName: "Bakar",
-  headline: "Software Engineer",
+  headline: "Full-Stack Software Engineer",
 } as const;
+
+/** The RSS and Atom feeds, linked from each page's head. */
+export const FEED_ALTERNATES = {
+  "application/rss+xml": getBaseUrl("/rss.xml"),
+  "application/atom+xml": getBaseUrl("/feed.xml"),
+};
+
+/**
+ * The home page's canonical and Share Card URL; the rest of its metadata is
+ * the root layout's. Spelled with a trailing `/` to match the sitemap.
+ */
+export function homeMetadata(): Metadata {
+  const url = getBaseUrl("/");
+  const head = getPageHead("Home");
+  return {
+    alternates: { canonical: url, types: FEED_ALTERNATES },
+    openGraph: {
+      type: "website",
+      locale: "en",
+      siteName: SITE.name,
+      url,
+      title: head.title,
+      description: head.description,
+    },
+  };
+}
 
 /** The title template every page except the home page uses. */
 export const TITLE_TEMPLATE = `%s · ${SITE.shortName}`;
@@ -38,7 +64,7 @@ export function pageMetadata(page: string): Metadata {
   return {
     title: { absolute: head.title },
     description: head.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: FEED_ALTERNATES },
     openGraph: {
       type: "website",
       locale: "en",

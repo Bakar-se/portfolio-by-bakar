@@ -7,6 +7,7 @@ import {
   postCover,
   postsAbout,
   projectCover,
+  projectImageAlt,
   visible,
 } from "./content-rules";
 
@@ -139,5 +140,29 @@ describe("isSearchIndexed", () => {
 
   it("keeps out of search when noindex is on", () => {
     expect(isSearchIndexed({ noindex: true })).toBe(false);
+  });
+});
+
+describe("projectImageAlt", () => {
+  it("uses the Project's own alt text when it has one", () => {
+    expect(
+      projectImageAlt({
+        title: "Shop",
+        imageAlt: "  The Shop checkout page  ",
+        hasScreenshot: true,
+      }),
+    ).toBe("The Shop checkout page");
+  });
+
+  it("calls a screenshot a screenshot", () => {
+    expect(projectImageAlt({ title: "Shop", hasScreenshot: true })).toBe(
+      "Screenshot of Shop",
+    );
+  });
+
+  it("doesn't call the generated card a screenshot", () => {
+    expect(projectImageAlt({ title: "Shop", hasScreenshot: false })).toBe(
+      "Shop project card listing its stack",
+    );
   });
 });

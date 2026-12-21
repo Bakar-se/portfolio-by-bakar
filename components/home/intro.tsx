@@ -1,20 +1,6 @@
-"use client";
-
 import Card from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import dynamic from "next/dynamic";
-import Image from "next/image";
 import Link from "next/link";
-import "react-photo-view/dist/react-photo-view.css";
-
-const PhotoProvider = dynamic(
-  () => import("react-photo-view").then((mod) => mod.PhotoProvider),
-  { ssr: false },
-);
-const PhotoView = dynamic(
-  () => import("react-photo-view").then((mod) => mod.PhotoView),
-  { ssr: false },
-);
 
 interface Props {
   className?: string;
@@ -42,7 +28,9 @@ const Intro = ({ className }: Props) => {
               Full-Stack Engineer
             </span>{" "}
             with{" "}
-            <span className="text-accent-foreground font-medium">5+ years</span>{" "}
+            <span className="text-accent-foreground font-medium">
+              almost 5 years
+            </span>{" "}
             of experience building production SaaS, POS and AI products across{" "}
             <span className="text-accent-foreground font-medium">
               React/Next.js, Node.js/NestJS, AWS and LLM workflows
@@ -104,7 +92,7 @@ const Intro = ({ className }: Props) => {
             storefront.
           </p>
           <p className="text-foreground text-md mb-10 text-center sm:text-left sm:text-lg">
-            Please find below my selected{" "}
+            Please find below my{" "}
             <Link
               href="/projects"
               className="text-accent-foreground hover:text-accent-foreground/80 font-medium underline underline-offset-4"
