@@ -17,7 +17,7 @@ function getResend() {
 
 /** Must use an address on a domain verified in Resend (e.g. abubakar.com). https://resend.com/domains */
 const resendFrom =
-  process.env.RESEND_FROM ?? "Portfolio Contact <contact@bakar.info>";
+  process.env.RESEND_FROM ?? "Portfolio Contact <contact@itsbakar.com>";
 
 /** Inbox that receives contact form notifications (any valid email). */
 const contactInbox = process.env.CONTACT_EMAIL ?? "ironsamurai786@gmail.com";

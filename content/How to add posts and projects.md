@@ -143,7 +143,7 @@ git push
 
 - Is it still `draft: true`?
 - Did the push go to `main`? Run `git branch --show-current` in the repo.
-- Are you looking at the right address? Use `itsbakar.vercel.app` (or `bakar.info` once the domain works), not a per-deployment link, which asks you to log in to Vercel.
+- Are you looking at the right address? Use `www.itsbakar.com` (or `itsbakar.vercel.app` until that domain works), not a per-deployment link, which asks you to log in to Vercel.
 - Hard-refresh with `Ctrl + Shift + R`.
 
 **Obsidian Git says something is "outside the vault".** That's a notice, not an error. Some changed files are outside `content/`, and Obsidian Git doesn't commit those. Commit them from a terminal (see **Publish** above).

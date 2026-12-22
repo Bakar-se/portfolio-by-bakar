@@ -1,8 +1,8 @@
-# bakar.info
+# itsbakar.com
 
 The personal site of Muhammad Abu Bakar, software engineer: Posts about what I'm learning and the Projects I've built.
 
-Live at [itsbakar.vercel.app](https://itsbakar.vercel.app).
+Live at [itsbakar.vercel.app](https://itsbakar.vercel.app), moving to [www.itsbakar.com](https://www.itsbakar.com).
 
 ## Stack
 
@@ -38,9 +38,9 @@ Copy `.env.example` to `.env.local` and fill in what you need:
 
 | Variable | Used for |
 | --- | --- |
-| `NEXT_PUBLIC_BASE_URL` | The site's public URL, used for canonical links, the sitemap and feeds. Defaults to `https://itsbakar.vercel.app` in production. |
+| `NEXT_PUBLIC_BASE_URL` | The site's public URL, used for canonical links, the sitemap and feeds. Defaults to `https://itsbakar.vercel.app` in production. Set it to `https://www.itsbakar.com` once that domain works: canonical links move there, Share Cards show it, and `itsbakar.vercel.app` starts redirecting to it. |
 | `RESEND_API_KEY` | Sending contact form messages |
-| `RESEND_FROM` | Sender address for contact form messages (optional) |
+| `RESEND_FROM` | Sender address for contact form messages (optional). Defaults to `contact@itsbakar.com`, which must be on a domain verified in Resend. |
 | `CONTACT_EMAIL` | Where contact form messages are delivered (optional) |
 
 ## Writing and publishing
@@ -102,7 +102,7 @@ To say a Post is about a Project, add `project: <project-folder-name>` to the Po
 3. On dev.to, open the draft the RSS import created (its canonical URL already points here), check it, and publish it.
 4. For tutorials, Cross-post to [Hashnode](https://hashnode.com/): paste the Post and set its canonical URL to the Post on this site.
 5. Share it on LinkedIn, X and relevant [daily.dev](https://daily.dev/) Squads, adding a source tag to each link so analytics show where readers came from:
-   - `https://itsbakar.vercel.app/blog/post/my-new-post?utm_source=linkedin`
+   - `https://www.itsbakar.com/blog/post/my-new-post?utm_source=linkedin`
    - `?utm_source=x`
    - `?utm_source=dailydev`
 

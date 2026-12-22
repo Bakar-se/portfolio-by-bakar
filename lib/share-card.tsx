@@ -7,6 +7,7 @@ import { extname, join } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { SITE } from "./metadata";
+import { getSiteHost } from "./utils";
 
 export const SHARE_CARD_SIZE = { width: 1200, height: 630 };
 export const SHARE_CARD_CONTENT_TYPE = "image/png";
@@ -106,7 +107,7 @@ export async function siteShareCard() {
             See my work →
           </div>
           <div style={{ fontSize: 28, color: COLORS.muted }}>
-            itsbakar.vercel.app
+            {getSiteHost()}
           </div>
         </div>
       </div>
@@ -152,7 +153,7 @@ export async function contentShareCard({
           color: COLORS.muted,
         }}
       >
-        <span>itsbakar.vercel.app</span>
+        <span>{getSiteHost()}</span>
         <span>{kind}</span>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
@@ -281,7 +282,7 @@ async function screenshotShareCard({
         }}
       >
         <span style={{ fontSize: 26, color: COLORS.muted }}>
-          itsbakar.vercel.app
+          {getSiteHost()}
         </span>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <span style={{ fontSize: 26, color: COLORS.muted }}>{kind}</span>

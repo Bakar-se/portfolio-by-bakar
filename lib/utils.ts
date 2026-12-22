@@ -11,13 +11,20 @@ export function getBaseUrl(slug?: string): string {
     (process.env.NODE_ENV === "development"
       ? "http://localhost:3000"
       : "https://itsbakar.vercel.app")
-  ).trim().replace(/\/$/, "");
+  )
+    .trim()
+    .replace(/\/$/, "");
 
   if (!slug) return baseUrl;
 
   // Ensure the slug starts with a forward slash
   const normalizedSlug = slug.startsWith("/") ? slug : `/${slug}`;
   return `${baseUrl}${normalizedSlug}`;
+}
+
+/** The site's address as people would type it, e.g. `itsbakar.com`. */
+export function getSiteHost(): string {
+  return new URL(getBaseUrl()).host.replace(/^www\./, "");
 }
 
 // BlurData for loading images with blur effect

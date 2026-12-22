@@ -1,5 +1,5 @@
-import { createBuilder } from "@content-collections/core";
 import { join } from "node:path";
+import { createBuilder } from "@content-collections/core";
 import {
   syncContentAssets,
   watchContentAssets,
@@ -58,6 +58,33 @@ async function buildContent() {
   }
 }
 
+/** Where the site used to live, before it had its own domain. */
+const OLD_HOST = "itsbakar.vercel.app";
+
+/**
+ * Once NEXT_PUBLIC_BASE_URL names the site's own domain, send every request
+ * to the old Vercel address there with a permanent redirect, keeping the
+ * path. Until then (the variable unset or still the old address) there is
+ * no redirect, so this is safe to deploy before the domain works.
+ */
+function oldHostRedirect() {
+  let host = "";
+  try {
+    host = new URL(process.env.NEXT_PUBLIC_BASE_URL ?? "").host;
+  } catch {
+    return [];
+  }
+  if (!host || host === OLD_HOST) return [];
+  return [
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: OLD_HOST }],
+      destination: `https://${host}/:path*`,
+      permanent: true,
+    },
+  ];
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -72,6 +99,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      ...oldHostRedirect(),
       {
         source: "/resume",
         destination: "/files/CV.pdf",
