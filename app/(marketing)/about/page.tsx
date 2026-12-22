@@ -55,7 +55,7 @@ export default async function AboutPage() {
                 <div className="shrink-0">
                   <Image
                     alt="Muhammad Abu Bakar"
-                    src="/images/about-me.jpg"
+                    src="/images/about-pic.jpg"
                     width={1200}
                     height={630}
                     sizes="(max-width: 768px) 100vw, 768px"
