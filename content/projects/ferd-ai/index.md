@@ -1,5 +1,6 @@
 ---
 title: FERD AI - an AI-powered design-system SaaS platform
+seoTitle: "FERD AI: AI Design System Generator · Muhammad Abu Bakar"
 description: "An AI-powered SaaS that generated design systems and website-ready UI configuration from a few guided choices."
 stack:
   - Next.js
