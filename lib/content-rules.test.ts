@@ -3,6 +3,7 @@ import {
   hasCaseStudy,
   isSearchIndexed,
   lastUpdated,
+  latestUpdate,
   newestFirst,
   postCover,
   postsAbout,
@@ -95,6 +96,22 @@ describe("lastUpdated", () => {
 
   it("falls back to the publish date", () => {
     expect(lastUpdated({ date: "2025-01-01" })).toBe("2025-01-01");
+  });
+});
+
+describe("latestUpdate", () => {
+  it("is the newest change across all the items", () => {
+    expect(
+      latestUpdate([
+        { date: "2025-03-01" },
+        { date: "2025-01-01", updated: "2025-09-01" },
+        { date: "2025-05-01" },
+      ]),
+    ).toBe("2025-09-01");
+  });
+
+  it("is undefined when there is nothing to date", () => {
+    expect(latestUpdate([])).toBeUndefined();
   });
 });
 

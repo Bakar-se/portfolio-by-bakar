@@ -46,6 +46,13 @@ export function lastUpdated(item: { date: string; updated?: string }): string {
   return item.updated ?? item.date;
 }
 
+/** The newest change across several Posts or Projects, for a page that lists them. */
+export function latestUpdate(
+  items: readonly { date: string; updated?: string }[],
+): string | undefined {
+  return items.map(lastUpdated).sort().at(-1);
+}
+
 type ResolveImage = (image: string) => string;
 
 /** The document's own image if it names one, otherwise the fallback. */
