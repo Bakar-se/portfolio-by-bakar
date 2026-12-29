@@ -73,7 +73,7 @@ app.get("/health", (c) => c.json({ status: "ok" }));
 serve({ fetch: app.fetch, port: Number(process.env.PORT ?? 4001) });
 ```
 
-The Better Auth configuration turns on email and password sign-in, email verification and password reset, and stores everything in PostgreSQL through Prisma. Emails aren't sent here: the service puts a job on a queue and the email worker sends it, so a slow mail server never holds up a sign-in.
+The Better Auth configuration turns on email and password sign-in, email verification and password reset, and stores everything in PostgreSQL through Prisma. Emails aren't sent here: the service [puts a job on a queue](/blog/post/background-jobs-nodejs-bullmq) and the email worker sends it, so a slow mail server never holds up a sign-in.
 
 ```ts
 // apps/auth/src/lib/auth.ts (simplified)
