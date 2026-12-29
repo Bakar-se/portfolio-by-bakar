@@ -35,7 +35,7 @@ For a founder, the business reasoning is straightforward:
 
 ## How Trackbit is wired
 
-Trackbit has four services: a Next.js web app, a NestJS API, a Hono auth service using [Better Auth](https://www.better-auth.com), and a worker that sends email. Only the web app is reachable from the browser.
+Trackbit has four services: a Next.js web app, a NestJS API, a Hono auth service using [Better Auth](https://www.better-auth.com), and a worker that sends email. The browser only talks to the web app, which forwards requests to the others.
 
 ```text
 Browser ──> web (Next.js)
