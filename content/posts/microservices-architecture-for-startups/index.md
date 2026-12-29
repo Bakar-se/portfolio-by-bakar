@@ -75,7 +75,7 @@ If two services share database tables, they aren't independent: a schema change 
 
 ### 3. Move slow work off the request
 
-When a user creates something, they shouldn't wait for an email to be sent. Put the work on a queue and let a separate worker handle it. The user gets a fast response, and a slow email provider doesn't slow down your product.
+When a user creates something, they shouldn't wait for an email to be sent. Put the work on a queue and let a separate worker handle it. The user gets a fast response, and a slow email provider doesn't slow down your product. I cover how to build this in [Background Jobs in Node.js with BullMQ and Redis](/blog/post/background-jobs-nodejs-bullmq).
 
 ### 4. Decide where access is enforced
 
