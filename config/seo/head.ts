@@ -45,7 +45,7 @@ const HEAD: HeadType[] = [
     page: "Contact",
     title: "Contact Muhammad Abu Bakar, Full-Stack Software Engineer",
     description:
-      "Questions, work, or just saying hi: send me a message and I'll get back to you.",
+      "Questions, work, or just saying hi: email me or book a call, and I'll get back to you.",
     slug: "/contact",
   },
 ];
