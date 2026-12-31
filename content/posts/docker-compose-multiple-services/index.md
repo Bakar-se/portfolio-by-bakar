@@ -4,9 +4,17 @@ seoTitle: "Docker Compose: Multiple Services and Health Checks"
 description: "Run multiple services with Docker Compose: health checks, start-up order, database migrations and multi-stage Dockerfiles, with a real Node.js example."
 date: "2026-12-31"
 category: "DevOps"
-tags: ["Docker", "Docker Compose", "Node.js", "PostgreSQL", "Prisma", "Microservices"]
+tags:
+  [
+    "Docker",
+    "Docker Compose",
+    "Node.js",
+    "PostgreSQL",
+    "Prisma",
+    "Microservices",
+  ]
 project: "trackbit"
-draft: true
+draft: false
 ---
 
 Running one service on your machine is easy. Running four of them, plus a database, a queue and a mail server, is where local development starts to hurt. Something always starts too early, and the README turns into a list of terminals to open in the right order.
@@ -28,16 +36,16 @@ Getting containers to start is the easy part. Getting them to start **in the rig
 
 ## What we're running
 
-| Service | What it is | Waits for |
-| --- | --- | --- |
-| `postgres` | Database | - |
-| `redis` | Job queue | - |
-| `mailpit` | Catches email so you can read it locally | - |
-| `auth-migrate`, `api-migrate` | One-off database migrations | `postgres` to be healthy |
-| `auth` | Hono sign-in service | `auth-migrate` to finish |
-| `api` | NestJS API | `api-migrate` to finish; `redis` and `auth` to be healthy |
-| `notifications` | Worker that sends email | `redis` to be healthy |
-| `web` | Next.js app | `auth` and `api` to be healthy |
+| Service                       | What it is                               | Waits for                                                 |
+| ----------------------------- | ---------------------------------------- | --------------------------------------------------------- |
+| `postgres`                    | Database                                 | -                                                         |
+| `redis`                       | Job queue                                | -                                                         |
+| `mailpit`                     | Catches email so you can read it locally | -                                                         |
+| `auth-migrate`, `api-migrate` | One-off database migrations              | `postgres` to be healthy                                  |
+| `auth`                        | Hono sign-in service                     | `auth-migrate` to finish                                  |
+| `api`                         | NestJS API                               | `api-migrate` to finish; `redis` and `auth` to be healthy |
+| `notifications`               | Worker that sends email                  | `redis` to be healthy                                     |
+| `web`                         | Next.js app                              | `auth` and `api` to be healthy                            |
 
 You never write that order down as a list. Each service says what it needs, and Compose works out the rest. Anything that doesn't depend on something else starts in parallel.
 
@@ -58,11 +66,11 @@ Docker's documentation [is clear about why](https://docs.docker.com/compose/how-
 
 The longer form of `depends_on` lets you say what you're waiting for:
 
-| Condition | Waits until the dependency |
-| --- | --- |
-| `service_started` | has started (the same as the short form) |
-| `service_healthy` | passes its health check |
-| `service_completed_successfully` | has run and exited without an error |
+| Condition                        | Waits until the dependency               |
+| -------------------------------- | ---------------------------------------- |
+| `service_started`                | has started (the same as the short form) |
+| `service_healthy`                | passes its health check                  |
+| `service_completed_successfully` | has run and exited without an error      |
 
 Those last two solve most start-up problems.
 
@@ -114,7 +122,7 @@ api:
 
 - **Use `127.0.0.1`, not `localhost`.** In some containers, `localhost` resolves to the IPv6 address first. If your server only listens on IPv4, the check fails while the app is working.
 - **Keep `/health` simple.** Trackbit's only says that the process can answer requests. If it also checked the database, one slow query could mark every service unhealthy at once.
-- **An unhealthy container isn't restarted.** Compose uses the result to decide what may start. `restart: unless-stopped` reacts when a container *exits*, not when its check fails.
+- **An unhealthy container isn't restarted.** Compose uses the result to decide what may start. `restart: unless-stopped` reacts when a container _exits_, not when its check fails.
 
 Trackbit's worker has no health check, because it has no HTTP port to call. Nothing waits for it, so locally that's fine.
 
