@@ -1,15 +1,13 @@
 import BookCall from "@/components/contact/book-call";
-import { ContactForm } from "@/components/contact/contact-form";
+import EmailMe from "@/components/contact/email-me";
 import Footer from "@/components/footer/main";
 import Header from "@/components/header/main";
 import Heading from "@/components/heading/main";
 import { FadeUp } from "@/components/ui/animations/fade-up";
 import { MotionEffect } from "@/components/ui/animations/motion-effect";
-import Card from "@/components/ui/card";
 import MainTitle from "@/components/ui/main-title";
 import { getPageHead, pageMetadata } from "@/lib/metadata";
 import { Metadata } from "next";
-import { Fragment } from "react";
 
 const PAGE = "Contact";
 const page = getPageHead(PAGE);
@@ -47,26 +45,11 @@ export default async function ContactPage() {
           <div className="relative mx-auto -mt-12 mb-6 max-w-3xl px-4 sm:mb-10 sm:px-6 lg:px-8">
             <FadeUp delay={0.5} duration={0.3}>
               <div className="mb-6">
-                <BookCall />
+                <EmailMe />
               </div>
             </FadeUp>
             <FadeUp delay={0.6} duration={0.3}>
-              <Card>
-                <div className="mx-auto w-full px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-                  <MotionEffect
-                    fade
-                    blur="10px"
-                    delay={0.7}
-                    transition={{
-                      duration: 0.5,
-                      ease: "easeInOut",
-                    }}
-                    inView
-                  >
-                    <ContactForm />
-                  </MotionEffect>
-                </div>
-              </Card>
+              <BookCall />
             </FadeUp>
           </div>
         </div>

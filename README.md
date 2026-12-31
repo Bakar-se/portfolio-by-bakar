@@ -9,7 +9,6 @@ Live at [itsbakar.vercel.app](https://itsbakar.vercel.app).
 - [Next.js 15](https://nextjs.org/) (App Router) and TypeScript
 - [Tailwind CSS v4](https://tailwindcss.com/) and [shadcn/ui](https://ui.shadcn.com/)
 - [Content Collections](https://www.content-collections.dev/) and [Fumadocs](https://fumadocs.dev/) for Markdown content
-- [Resend](https://resend.com/) for the contact form
 - Deployed on [Vercel](https://vercel.com/)
 
 ## Running locally
@@ -39,9 +38,6 @@ Copy `.env.example` to `.env.local` and fill in what you need:
 | Variable | Used for |
 | --- | --- |
 | `NEXT_PUBLIC_BASE_URL` | The site's public URL, used for canonical links, the sitemap and feeds. Defaults to `https://itsbakar.vercel.app` in production. |
-| `RESEND_API_KEY` | Sending contact form messages |
-| `RESEND_FROM` | Sender address for contact form messages (optional) |
-| `CONTACT_EMAIL` | Where contact form messages are delivered (optional) |
 
 ## Writing and publishing
 
