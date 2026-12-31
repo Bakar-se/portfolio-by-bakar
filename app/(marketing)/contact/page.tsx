@@ -1,5 +1,6 @@
 import BookCall from "@/components/contact/book-call";
 import EmailMe from "@/components/contact/email-me";
+import WhatsAppMe from "@/components/contact/whatsapp-me";
 import Footer from "@/components/footer/main";
 import Header from "@/components/header/main";
 import Heading from "@/components/heading/main";
@@ -49,6 +50,11 @@ export default async function ContactPage() {
               </div>
             </FadeUp>
             <FadeUp delay={0.6} duration={0.3}>
+              <div className="mb-6">
+                <WhatsAppMe />
+              </div>
+            </FadeUp>
+            <FadeUp delay={0.7} duration={0.3}>
               <BookCall />
             </FadeUp>
           </div>
