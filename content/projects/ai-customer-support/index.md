@@ -24,7 +24,7 @@ Rather than one general-purpose chatbot, I built a support system that handles a
 
 ## How the multi-agent workflow works
 
-The agents are orchestrated with LangGraph and share one conversation state, so whichever agent is talking knows what has already happened.
+The agents are orchestrated with LangGraph. While handling a message they share one state, so each agent sees what the ones before it decided: the customer's intent, their profile, the policy retrieved and any offer made.
 
 1. **Orchestrator.** Greets the customer, asks for their email, and classifies what they want: to cancel, technical help, a billing question, or something general. For cancellations it also works out why: cost, a problem with the device, or doubts about whether the plan is worth it. It returns that as structured output and routes the conversation. It never tries to retain or cancel anyone itself.
 2. **Retention agent.** Handles cancellations. It looks up the customer, reads the relevant Care+ policy, and calculates an offer based on the customer's tier and their reason for leaving. It must try to keep the customer before anything is cancelled, and only hands over once the customer has explicitly confirmed they still want to cancel.
