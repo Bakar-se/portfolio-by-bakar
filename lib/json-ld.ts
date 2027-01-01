@@ -90,7 +90,7 @@ export function personJsonLd() {
         addressCountry: "PK",
       },
     },
-    sameAs: [...new Set([...profiles, AUTHOR.twitterUrl])],
+    sameAs: [...new Set(profiles)],
     // Kept on purpose so people can reach out.
     email: AUTHOR.email,
   };

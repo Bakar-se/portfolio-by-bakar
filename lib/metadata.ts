@@ -78,8 +78,6 @@ export function pageMetadata(page: string): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      site: AUTHOR.twitterAddress,
-      creator: AUTHOR.twitterAddress,
       title: shareTitle,
       description: head.description,
       images: [{ url: "/twitter-image", alt: imageAlt }],

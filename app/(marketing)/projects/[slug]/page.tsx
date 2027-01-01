@@ -10,7 +10,6 @@ import { MotionEffect } from "@/components/ui/animations/motion-effect";
 import DraftBadge from "@/components/ui/draft-badge";
 import MainTitle from "@/components/ui/main-title";
 import ScrollToTopButton from "@/components/ui/scroll-to-top-button";
-import AUTHOR from "@/config/seo/author";
 import {
   describeProject,
   getFeaturedProjects,
@@ -67,8 +66,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      site: AUTHOR.twitterAddress,
-      creator: AUTHOR.twitterAddress,
       title,
       description,
     },

@@ -1,4 +1,3 @@
-import AUTHOR from "@/config/seo/author";
 import { getBaseUrl } from "@/lib/utils";
 import type { Metadata } from "next";
 import { isSearchIndexed, lastUpdated } from "./content-rules";
@@ -35,7 +34,7 @@ export function buildPostMetadata(post: PostSeoData, slug: string): Metadata {
       ? { absolute: post.seoTitle.trim() }
       : post.title,
     description: post.description,
-    authors: [{ name: post.author, url: AUTHOR.twitterUrl }],
+    authors: [{ name: post.author, url: getBaseUrl("/about") }],
     alternates: {
       canonical,
     },
@@ -60,8 +59,6 @@ export function buildPostMetadata(post: PostSeoData, slug: string): Metadata {
       card: "summary_large_image",
       title: post.title,
       description: ogDescription,
-      site: AUTHOR.twitterAddress,
-      creator: AUTHOR.twitterAddress,
     },
   };
 }

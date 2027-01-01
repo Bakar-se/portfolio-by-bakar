@@ -53,9 +53,13 @@ describe("personJsonLd", () => {
       expect.arrayContaining([
         "https://github.com/Bakar-se",
         "https://www.linkedin.com/in/its-bakar/",
-        "https://x.com/its_bakar",
       ]),
     );
+  });
+
+  it("claims no X profile, since the handle it used belongs to someone else", () => {
+    const profiles: string[] = personJsonLd().sameAs;
+    expect(profiles.filter((url) => /(x|twitter)\.com/.test(url))).toEqual([]);
   });
 });
 

@@ -6,6 +6,7 @@ import { MotionEffect } from "@/components/ui/animations/motion-effect";
 import { Button } from "@/components/ui/button";
 import MainTitle from "@/components/ui/main-title";
 import { getPageHead, pageMetadata } from "@/lib/metadata";
+import { getBaseUrl } from "@/lib/utils";
 import { Metadata } from "next";
 import { unstable_cache } from "next/cache";
 import Link from "next/link";
@@ -63,8 +64,8 @@ const TWEET_IDS = [
 ] as const;
 
 export default async function ShoutoutsPage() {
-  const tweetText = encodeURIComponent("Someone hire Bakar! @its_bakar");
-  const tweetUrl = `https://twitter.com/intent/tweet?text=${tweetText}`;
+  const tweetText = encodeURIComponent("Someone hire Bakar!");
+  const tweetUrl = `https://twitter.com/intent/tweet?text=${tweetText}&url=${encodeURIComponent(getBaseUrl())}`;
 
   return (
     <div>
