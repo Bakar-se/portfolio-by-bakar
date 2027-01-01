@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: AUTHOR.name,
-      url: AUTHOR.twitterUrl,
+      url: getBaseUrl("/about"),
     },
   ],
   creator: AUTHOR.name,
@@ -91,8 +91,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: page.title,
     description: page.description,
-    site: AUTHOR.twitterAddress,
-    creator: AUTHOR.twitterAddress,
   },
 };
 
